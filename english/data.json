@@ -423,6 +423,45 @@
         "water /ˈwɔːtər/ — вода — Water, please.",
         "coffee /ˈkɔːfi/ — кава — A coffee, please."
       ]
+    },
+    {
+      "id": "hw-2026-11-30",
+      "date": "2026-11-30",
+      "title": "Can / can't: прохання",
+      "tasks": [
+        {
+          "q": "Напиши 3 речення: що ти вмієш і чого не вмієш.",
+          "hint": "I can… / I can't… Після can дієслово без to і без -s."
+        },
+        {
+          "q": "Знайди й виправ помилки: 1) She can drives a car. 2) You can help me? 3) Can I a coffee, please?",
+          "hint": "Без -s; can на початку питання; Can I have…?"
+        },
+        {
+          "q": "Переклади: 1) Можна мені води, будь ласка? 2) Можна оплатити карткою? 3) Ви можете мені допомогти? Я не можу знайти свій готель.",
+          "hint": "some water; pay by card; find"
+        },
+        {
+          "q": "Ти в готелі. Напиши 3 фрази: попроси заселитися, запитай пароль від Wi-Fi, попроси допомогти з багажем.",
+          "hint": "Can I check in…? / What's the…? / Can you help me with…?"
+        },
+        {
+          "q": "Щоденник: 2–3 речення про свій день з can / can't.",
+          "hint": "Today I can't… / I can…"
+        }
+      ],
+      "words": [
+        "check in /ˌtʃek ˈɪn/ — заселитися — Can I check in, please?",
+        "key /kiː/ — ключ — Here is your key.",
+        "Here you are. /ˈhɪr juː ɑːr/ — Ось, будь ласка (коли щось даєш)",
+        "pay by card /peɪ baɪ kɑːrd/ — оплатити карткою — Can I pay by card?",
+        "cash /kæʃ/ — готівка — We only take cash.",
+        "find /faɪnd/ — знайти — I can't find my hotel.",
+        "cook /kʊk/ — готувати — I can't cook.",
+        "floor /flɔːr/ — поверх — My room is on the third floor.",
+        "What's the Wi-Fi password? /wʌts ðə ˈwaɪfaɪ ˈpæswɜːrd/ — Який пароль від Wi-Fi?",
+        "Goodbye! /ɡʊdˈbaɪ/ — До побачення!"
+      ]
     }
   ]
 }
