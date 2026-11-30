@@ -99,6 +99,30 @@ textarea{width:100%;min-height:84px;border:1px solid var(--ln);border-radius:12p
 .mat b{display:block;font-size:14px;line-height:1.25;font-weight:700}.mat span{display:block;font-size:12px;color:var(--mu);margin-top:2px}.mat.on{border-color:var(--sea);background:var(--okbg)}
 .spk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--s0);color:var(--mu);font-size:11px;font-weight:700;margin-right:6px;vertical-align:2px}
 .ln .spk{margin-bottom:4px}
+.ln.dec{position:relative;padding-right:44px;cursor:default}.ln.dec .wp{cursor:pointer}
+.lplay{position:absolute;right:4px;top:10px;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ln);background:var(--card);color:var(--sea);font-size:12px;display:grid;place-items:center;padding:0}
+.wp.sel .e,.wp.sel .t{background:var(--s1);color:var(--ink)}.wp.sel .e{box-shadow:0 0 0 1.5px var(--sea)}
+.wp.mk .e{box-shadow:inset 0 -2.5px 0 var(--coral)}.wp.mq .e{text-decoration:underline dotted var(--sea) 2px;text-underline-offset:5px}.wp.sel.mk .e{box-shadow:0 0 0 1.5px var(--sea),inset 0 -2.5px 0 var(--coral)}
+.selbar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;max-width:540px;margin:0 auto;background:var(--card);border:1px solid var(--ln);border-radius:18px;box-shadow:0 12px 32px -8px rgba(0,0,0,.4);padding:12px 14px}
+body.selon{padding-bottom:calc(250px + env(safe-area-inset-bottom))}
+.sbh{display:flex;gap:10px;align-items:flex-start}.sbh b{display:block;font-size:19px;line-height:1.25}.sbh span{display:block;color:var(--mu);font-size:14px}
+.sbx{width:34px;height:34px;border-radius:50%;border:0;background:var(--s0);color:var(--mu);flex:none}
+.selbar .btn{margin-top:10px}.sbt{font-size:12px;margin-top:6px}.btn:disabled{opacity:.5}
+.sbed{margin:4px -6px 10px;padding:12px;border-radius:14px;background:var(--okbg)}
+.sbed label{display:block;font-size:13px;color:var(--mu);margin-top:8px}
+.sbed input{display:block;width:100%;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font:inherit;font-size:18px;background:var(--card);color:var(--ink);margin-top:4px}
+.sbed textarea{background:var(--card);min-height:70px}
+.qi{padding:12px 0;border-top:1px solid var(--ln)}.qi:first-of-type{border-top:0}
+.qf{font-weight:700;font-size:17px}.qs{font-size:15px;margin-top:2px}.qq{font-size:15px;margin-top:4px;color:var(--sea)}.qm{font-size:12px;color:var(--mu);margin-top:4px}
+.poson .wp.g-v .e,.poslg .g-v{color:light-dark(#C92A2A,#FF8787)}
+.poson .wp.g-n .e,.poslg .g-n{color:light-dark(#1864AB,#74C0FC)}
+.poson .wp.g-pr .e,.poslg .g-pr{color:light-dark(#9C36B5,#E599F7)}
+.poson .wp.g-adj .e,.poslg .g-adj{color:light-dark(#2B8A3E,#8CE99A)}
+.poson .wp.g-adv .e,.poslg .g-adv{color:light-dark(#0B7285,#66D9E8)}
+.poson .wp.g-num .e,.poslg .g-num{color:light-dark(#B35C00,#FFC078)}
+.poson .wp.g-f .e,.poslg .g-f{color:var(--mu)}.poson .wp .e{font-weight:600}
+.poslg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13.5px;margin-top:10px;line-height:1.4}.poslg span{font-weight:700}.poslg .m{font-size:13px;width:100%}
+.qa{display:flex;gap:6px;margin-top:8px}.qa .pill2{font-size:13px;padding:5px 11px}.qdone{opacity:.6}
 .seg{display:flex;gap:4px;background:var(--s0);border-radius:14px;padding:4px;margin-top:12px}.seg button{flex:1;border:0;background:none;border-radius:10px;padding:9px 4px;font:inherit;font-weight:600;color:var(--mu)}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pill2{border:1.5px solid var(--ln);background:none;color:var(--mu);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px}.pill2.on{border-color:var(--sea);color:var(--sea);background:var(--okbg)}
 .ln{padding:12px 6px;margin:0 -6px;border-top:1px solid var(--ln);cursor:pointer;border-radius:10px}.ln:first-child{border-top:0}.ln.cur{background:color-mix(in srgb,var(--sun) 16%,transparent)}
@@ -228,6 +252,7 @@ textarea{width:100%;min-height:84px;border:1px solid var(--ln);border-radius:12p
   </div>
 </section>
 
+<div class="selbar hide" id="selBar"></div>
 <section class="tab" id="t-bb">
   <div class="card">
     <div class="m" id="bbMeta"></div>
@@ -238,12 +263,14 @@ textarea{width:100%;min-height:84px;border:1px solid var(--ln);border-radius:12p
     <div class="seg" id="bbSeg"><button data-s="d">Розбір</button><button data-s="l">Слухання</button><button data-s="s">Вголос</button></div>
   </div>
   <div class="card" id="bbD">
-    <div class="pills"><button class="pill2" id="bbTP">Пословний переклад</button><button class="pill2" id="bbTU">Переклад речення</button></div>
-    <div class="m" style="margin:8px 0 2px">Натисни на речення — його прочитають.</div>
+    <div class="pills"><button class="pill2" id="bbTP">Пословний переклад</button><button class="pill2" id="bbTU">Переклад речення</button><button class="pill2" id="bbPos">Частини мови</button></div>
+    <div class="poslg hide" id="bbPosLg"></div>
+    <div class="m" style="margin:8px 0 2px">▶ — послухати речення. Торкнись слова, щоб позначити його (і сусідніх — для фрази): у картки або питання. <span style="box-shadow:inset 0 -2.5px 0 var(--coral)">Золота риска</span> — уже в картках, <span style="text-decoration:underline dotted var(--sea) 2px;text-underline-offset:4px">пунктир</span> — є питання.</div>
     <div id="bbDec"></div>
     <div id="bbEnd" style="height:1px"></div>
     <button class="btn" id="bbDDone">Розібрала ✓</button>
   </div>
+  <div class="card hide" id="bbQBox"></div>
   <div class="card hide" id="bbL">
     <button class="btn" id="bbSay">▶ Слухати</button>
     <button class="btn sec" id="bbShadow">🗣 Shadowing — повторюй за голосом</button>
@@ -334,7 +361,8 @@ function sheetPayload(){const t=today(),early=Object.keys(S.days).filter(k=>k<ST
   const hw=[];(D.homework||[]).forEach(w=>{const a=S.ans[w.id]||{};(w.tasks||[]).forEach((q,i)=>hw.push([w.date||'',w.title||'',i+1,q.q||'',a[i]||'',a._done?'так':'']))});
   const bb=Object.keys(S.bbw||{}).sort((x,y)=>String(x).localeCompare(String(y),undefined,{numeric:true})).map(k=>{const o=S.bbw[k]||{};return[isNaN(+k)?k:+k,o.theme||'',o.d?'так':'',o.l||0,o.s?'так':'']});
   const ws=S.words||{},words=wordList().map(w=>{const o=ws[w.id];return o?[w.en,w.ru,o.box||0,o.due||'',o.ok||0,o.bad||0]:null}).filter(Boolean);
-  return JSON.stringify({ts:S.ts||Date.now(),state:S,days,pim,hw,bb,words})}
+  const qs=(S.bbQ||[]).map(q=>[q.d||'',q.src||'',q.en||'',q.s||'',q.q||'',q.done?'так':'']);
+  return JSON.stringify({ts:S.ts||Date.now(),state:S,days,pim,hw,bb,words,qs})}
 function pushSheet(beacon){clearTimeout(sheetT);sheetT=null;if(!SHEET_URL||!sheetDirty)return;sheetDirty=false;const body=sheetPayload();
   if(beacon&&navigator.sendBeacon){try{if(navigator.sendBeacon(SHEET_URL,new Blob([body],{type:'text/plain;charset=utf-8'})))return}catch(e){}}
   fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:body.length<60000,headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(()=>{const n=new Date();$('sync').textContent='Збережено в телефоні · надіслано в Google-таблицю о '+n.getHours()+':'+pad(n.getMinutes())}).catch(()=>{sheetDirty=true})}
@@ -504,6 +532,78 @@ function renderBbProg(){const o=bbW();
   $('bbDDone').textContent=o.d?'Розбір зараховано ✓':'Розібрала ✓';$('bbSDone').textContent=o.s?'Вголос зараховано ✓':'Прочитала вголос ✓'}
 const spkHtml=l=>l.spk?'<span class="spk" title="'+esc(l.spk)+'">'+esc(l.spk[0])+'</span>':'';
 const lineHtml=(l,i)=>'<div class="ln" data-l="'+i+'">'+(l.spk?'<div>'+spkHtml(l)+'</div>':'')+'<div class="ws">'+l.pairs.map((p,j)=>'<span class="wp" data-w="'+j+'"><span class="e">'+esc(p[0])+'</span><span class="t">'+(p[1]?esc(p[1]):'&nbsp;')+'</span></span>').join('')+'</div>'+(l.uk?'<div class="uk">'+esc(l.uk)+'</div>':'')+'</div>';
+let bbSel=null,bbMode='',bbQShowDone=false;
+const POS={v:['дієслово','v'],mod:['модальне дієслово','v'],aux:['допоміжне дієслово','v'],n:['іменник','n'],pr:['займенник','pr'],adj:['прикметник','adj'],adv:['прислівник','adv'],num:['числівник','num'],prep:['прийменник','f'],art:['артикль','f'],det:['означальне слово','f'],conj:['сполучник','f'],part:['частка','f'],int:['вигук','f']};
+const posOf=p=>POS[String((p&&p[2])||'').trim().toLowerCase()]||null;
+function renderPosLg(L){const el=$('bbPosLg');el.classList.toggle('hide',!S.bbPos);if(!S.bbPos)return;const has=L.some(l=>l.pairs.some(posOf));
+  el.innerHTML=has?'<span class="g-v">дієслово</span><span class="g-n">іменник</span><span class="g-pr">займенник</span><span class="g-adj">прикметник</span><span class="g-adv">прислівник</span><span class="g-num">числівник</span><span class="g-f">службові слова й вигуки</span><div class="m">Торкнись слова — побачиш точну назву (напр. «модальне дієслово», «артикль»).</div>'
+    :'<div class="m">У цьому тексті частини мови ще не позначені — Claude додасть їх до наступних текстів.</div>'}
+const bbKey=()=>{const ls=curLesson();return ls?'m:'+ls.id:String((D.week_text||{}).week||0)};
+const bbMatName=()=>{const ls=curLesson(),w=D.week_text||{};return ls?[ls.src,ls.title].filter(Boolean).join(': '):'Текст тижня '+(w.week||'')+(w.title?' · '+w.title:'')};
+const trimP=x=>String(x||'').replace(/^[^A-Za-z0-9А-Яа-яІіЇїЄєҐґ'’]+|[^A-Za-z0-9А-Яа-яІіЇїЄєҐґ'’]+$/g,'');
+const fmtD=d=>String(d||'').split('-').reverse().slice(0,2).join('.');
+function selInfo(){if(!bbSel)return null;const l=bbLines()[bbSel.l];if(!l||!l.pairs[bbSel.b])return null;const off=offsets(l),a=bbSel.a,b=bbSel.b;
+  const en=trimP(l.en.slice(off[a],off[b]+l.pairs[b][0].length))||trimP(l.pairs.slice(a,b+1).map(p=>p[0]).join(' '));
+  const raw=trimP(l.pairs.slice(a,b+1).map(p=>p[1]||'').join(' '));const uk=trimP(raw.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' '))||raw;
+  return {l,li:bbSel.l,a,b,en,uk,raw}}
+const inCards=en=>wordList().some(w=>w.id===String(en).trim().toLowerCase());
+function decHtml(l,i){const k=bbKey(),mk={},mq={};
+  (S.myCards||[]).forEach(c=>{if(c.k===k&&c.l===i)for(let j=c.a;j<=c.b;j++)mk[j]=1});
+  (S.bbQ||[]).forEach(q=>{if(!q.done&&q.k===k&&q.l===i)for(let j=q.a;j<=q.b;j++)mq[j]=1});
+  return '<div class="ln dec" data-l="'+i+'">'+(curLesson()?'':'<button class="lplay" data-p="'+i+'" aria-label="Слухати речення">▶</button>')+(l.spk?'<div>'+spkHtml(l)+'</div>':'')+'<div class="ws">'+
+    l.pairs.map((p,j)=>{const g=posOf(p);return '<span class="wp'+(g?' g-'+g[1]:'')+(mk[j]?' mk':'')+(mq[j]?' mq':'')+'" data-w="'+j+'"'+(g?' title="'+g[0]+'"':'')+'><span class="e">'+esc(p[0])+'</span><span class="t">'+(p[1]?esc(p[1]):'&nbsp;')+'</span></span>'}).join('')+'</div>'+(l.uk?'<div class="uk">'+esc(l.uk)+'</div>':'')+'</div>'}
+function edHtml(si){
+  if(bbMode==='c')return '<div class="sbed" id="sbEd"><b>Нова картка</b><label>Англійською<input id="edEn" value="'+esc(si.en)+'" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Переклад<input id="edUk" value="'+esc(si.uk)+'" autocomplete="off"></label>'+
+    '<div class="m" style="margin-top:8px">Приклад: '+esc(si.l.en)+'</div><div class="btns"><button class="btn sec" data-ed="x">Скасувати</button><button class="btn" data-ed="c">Зберегти картку</button></div></div>';
+  return '<div class="sbed" id="sbEd"><b>Питання про «'+esc(si.en)+'»</b><textarea id="edQ" placeholder="Що незрозуміло? Напр.: чому тут have? Можна нічого не писати — Claude пояснить."></textarea>'+
+    '<div class="btns"><button class="btn sec" data-ed="x">Скасувати</button><button class="btn" data-ed="q">Додати питання</button></div></div>'}
+function renderDec(){const L=bbLines(),box=$('bbDec');const ed=$('sbEd');if(ed&&ed.contains(document.activeElement))return;
+  if(bbSel&&(bbSel.k!==bbKey()||!L[bbSel.l])){bbSel=null;bbMode=''}
+  const si=bbMode?selInfo():null;if(!si)bbMode='';box.innerHTML=L.map((l,i)=>decHtml(l,i)+(si&&si.li===i?edHtml(si):'')).join('');paintSel()}
+function paintSel(){const box=$('bbDec');box.querySelectorAll('.wp.sel').forEach(x=>x.classList.remove('sel'));
+  if(bbSel){const ln=box.querySelector('.ln[data-l="'+bbSel.l+'"]');if(ln)ln.querySelectorAll('.wp').forEach(w=>{const j=+w.dataset.w;if(j>=bbSel.a&&j<=bbSel.b)w.classList.add('sel')})}
+  const bar=$('selBar'),si=bbSel&&!bbMode&&curTab==='bb'&&bbStep==='d'?selInfo():null;bar.classList.toggle('hide',!si);document.body.classList.toggle('selon',!!si);if(!si)return;
+  const dup=inCards(si.en),g=si.a===si.b?posOf(si.l.pairs[si.a]):null;
+  bar.innerHTML='<div class="sbh"><div class="grow"><b>'+esc(si.en)+'</b><span>'+esc(si.raw)+(g?' · <i>'+esc(g[0])+'</i>':'')+'</span></div><button class="sbx" data-sb="x" aria-label="Скасувати">✕</button></div>'+
+    '<div class="btns"><button class="btn" data-sb="c"'+(dup?' disabled':'')+'>'+(dup?'✓ Уже в картках':'+ У картки')+'</button><button class="btn sec" data-sb="q">❓ Питання</button></div>'+
+    '<div class="m sbt">Торкнись сусіднього слова — воно додасться до фрази.</div>'}
+function bbTap(l,j){const k=bbKey(),s=bbSel&&bbSel.k===k?bbSel:null;
+  if(!s||s.l!==l)bbSel={k,l,a:j,b:j};else if(j<s.a)bbSel={k,l,a:j,b:s.b};else if(j>s.b)bbSel={k,l,a:s.a,b:j};
+  else if(s.a===s.b)bbSel=null;else if(j===s.a)bbSel={k,l,a:s.a+1,b:s.b};else if(j===s.b)bbSel={k,l,a:s.a,b:s.b-1};else bbSel={k,l,a:j,b:j};
+  if(bbMode){bbMode='';renderDec()}else paintSel()}
+function bbEdit(m){const si=selInfo();const a=document.activeElement;
+  if(m!=='x'&&si){const k=bbKey(),T=!curLesson()&&BBT&&BBT.lines&&BBT.lines[si.li];
+    if(m==='c'){const en=trimP($('edEn').value),uk=$('edUk').value.trim();if(!en||!uk){toast('Заповни обидва поля');return}
+      if(inCards(en)){toast('Таке слово вже є в картках');return}
+      const c={en,uk,ex:si.l.en,k,l:si.li,a:si.a,b:si.b,d:today()};if(T&&T.file)c.au=T.file;
+      S.myCards=(S.myCards||[]).concat([c]);wSess=null;toast('Додано в «Слова» ✓')}
+    else{S.bbQ=(S.bbQ||[]).concat([{id:Date.now().toString(36),k,src:bbMatName(),l:si.li,a:si.a,b:si.b,en:si.en,s:si.l.en,uk:si.l.uk||'',q:$('edQ').value.trim(),d:today(),done:false}]);toast('Питання додано ✓')}
+    bbSel=null;save()}
+  bbMode='';try{a&&a.blur&&a.blur()}catch(e){}renderDec();renderBbQ();renderWordsToday()}
+$('bbDec').onclick=e=>{const ed=e.target.closest('[data-ed]');if(ed)return bbEdit(ed.dataset.ed);if(e.target.closest('#sbEd'))return;
+  const p=e.target.closest('[data-p]');if(p){sayLine(+p.dataset.p,$('bbDec'));return}
+  const w=e.target.closest('.wp');if(!w)return;bbTap(+w.closest('.ln').dataset.l,+w.dataset.w)};
+$('selBar').onclick=e=>{const b=e.target.closest('[data-sb]');if(!b||b.disabled)return;const m=b.dataset.sb;
+  if(m==='x'){bbSel=null;bbMode='';paintSel();return}
+  bbMode=m;renderDec();const ed=$('sbEd');if(!ed)return;if(m==='q'){try{$('edQ').focus()}catch(e){}}
+  try{ed.scrollIntoView({block:'center'})}catch(e){}};
+function qText(){const open=(S.bbQ||[]).filter(q=>!q.done);
+  return 'Мої питання з Біркенбіль (розбір тексту). Поясни простими словами, я на рівні A1/A2, і дай 1–2 приклади до кожного:\n\n'+
+    open.map((q,i)=>(i+1)+'. «'+q.en+'» — у реченні: "'+q.s+'"'+(q.uk?'\n   Переклад речення: '+q.uk:'')+'\n   Питання: '+(q.q||'що це і чому тут так?')+'\n   ('+q.src+')').join('\n\n')}
+function renderBbQ(){const box=$('bbQBox'),all=S.bbQ||[],open=all.filter(q=>!q.done),done=all.filter(q=>q.done);
+  box.classList.toggle('hide',!all.length||bbStep!=='d');if(!all.length)return;
+  const item=(q,i)=>'<div class="qi'+(q.done?' qdone':'')+'"><div class="qf">'+(i!=null?(i+1)+'. ':'')+'«'+esc(q.en)+'»</div><div class="qs">'+esc(q.s)+'</div>'+
+    '<div class="qq">'+(q.q?esc(q.q):'<span class="m">що це і чому так?</span>')+'</div><div class="qm">'+esc(q.src||'')+' · '+esc(fmtD(q.d))+'</div>'+
+    '<div class="qa">'+(q.done?'<button class="pill2" data-qr="'+q.id+'">↩ Повернути</button>':'<button class="pill2" data-qd="'+q.id+'">✓ Розібрано</button>')+'<button class="pill2" data-qx="'+q.id+'">Видалити</button></div></div>';
+  box.innerHTML='<h2>Мої питання'+(open.length?' <span class="pill">'+open.length+'</span>':'')+'</h2>'+
+    (open.length?'<div class="m">Скопіюй і встав у чат Біркенбіль. Їх також видно в таблиці (аркуш «Питання») — Claude подивиться на уроці.</div>'+open.map(item).join('')+'<button class="btn" id="bbQCopy">Скопіювати для Claude</button>'
+      :'<div class="m">Відкритих питань немає ✓</div>')+
+    (done.length?'<button class="hintbtn" id="bbQDoneT" style="margin-top:8px">'+(bbQShowDone?'Сховати розібрані':'Розібрані: '+done.length)+'</button>'+(bbQShowDone?done.map(q=>item(q,null)).join(''):''):'')}
+$('bbQBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const Q=S.bbQ||[],f=id=>Q.find(q=>q.id===id)||{};
+  if(b.id==='bbQCopy')return copy(qText());if(b.id==='bbQDoneT'){bbQShowDone=!bbQShowDone;return renderBbQ()}
+  if(b.dataset.qd){f(b.dataset.qd).done=true;toast('Розібрано ✓')}else if(b.dataset.qr){f(b.dataset.qr).done=false}
+  else if(b.dataset.qx){if(!confirm('Видалити це питання?'))return;S.bbQ=Q.filter(q=>q.id!==b.dataset.qx)}else return;
+  save();renderBbQ();renderDec()};
 function renderBb(){const ls=curLesson(),wt=D.week_text,L=bbLines();
   const mats=$('bbMats');mats.classList.toggle('hide',!LESSONS.length);
   if(LESSONS.length){const curId=ls?ls.id:'';mats.innerHTML='<button class="mat'+(curId?'':' on')+'" data-m=""><b>'+esc(wt?wt.title||'Текст тижня':'Текст тижня')+'</b><span>Текст тижня'+(wt&&wt.week?' · '+wt.week:'')+'</span></button>'+
@@ -517,16 +617,15 @@ function renderBb(){const ls=curLesson(),wt=D.week_text,L=bbLines();
   document.querySelectorAll('#bbSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===bbStep));
   $('bbD').classList.toggle('hide',bbStep!=='d');$('bbL').classList.toggle('hide',bbStep!=='l');$('bbS').classList.toggle('hide',bbStep!=='s');
   const showP=S.bbP!==false,showU=S.bbU!==false,cls=(showP?'':'nopairs ')+(showU?'':'nouk');
-  $('bbTP').classList.toggle('on',showP);$('bbTU').classList.toggle('on',showU);
-  if(!speaking){$('bbDec').className=cls;$('bbDec').innerHTML=L.map(lineHtml).join('');$('bbLis').className=cls;$('bbLis').innerHTML=L.map(lineHtml).join('');
+  $('bbTP').classList.toggle('on',showP);$('bbPos').classList.toggle('on',!!S.bbPos);renderPosLg(L);$('bbTU').classList.toggle('on',showU);
+  if(!speaking){$('bbDec').className=cls+(S.bbPos?' poson':'');renderDec();$('bbLis').className=cls;$('bbLis').innerHTML=L.map(lineHtml).join('');
     $('bbSp').innerHTML=L.map((l,i)=>(l.spk?(i?'<br>':'')+spkHtml(l):'')+'<span data-l="'+i+'">'+esc(l.en)+'</span>').join(' ')}
-  $('bbDec').querySelectorAll('.ln').forEach(n=>n.onclick=()=>sayLine(+n.dataset.l,$('bbDec')));
   $('bbLis').querySelectorAll('.ln').forEach(n=>n.onclick=()=>sayLine(+n.dataset.l,$('bbLis')));
   $('bbSp').querySelectorAll('span').forEach(n=>n.onclick=()=>sayLine(+n.dataset.l,$('bbSp')));
   const a=$('bbAud');if(ls){$('bbAudBox').classList.toggle('hide',!ls.audio);if(ls.audio)lessonAudio(ls)}
   else if(w.audio){$('bbAudBox').classList.remove('hide');if(a.dataset.src!==w.audio){a.dataset.src=w.audio;a.src=w.audio}}else $('bbAudBox').classList.add('hide');
   document.querySelectorAll('#bbL [data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===rate));$('bbLoop').classList.toggle('on',bbLoop);
-  $('bbSay').textContent=speaking?'■ Стоп':'▶ Слухати';$('bbCopy').onclick=()=>copy(w.text||L.map(l=>l.en).join(' '));renderBbProg()}
+  $('bbSay').textContent=speaking?'■ Стоп':'▶ Слухати';$('bbCopy').onclick=()=>copy(w.text||L.map(l=>l.en).join(' '));renderBbProg();renderBbQ();paintSel()}
 function hlWord(box,li,wi){box.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));box.querySelectorAll('.cur').forEach(x=>x.classList.remove('cur'));if(li<0)return;
   const ln=box.querySelector('[data-l="'+li+'"]');if(!ln)return;ln.classList.add(ln.tagName==='SPAN'?'hl':'cur');if(wi>=0){const x=ln.querySelector('.wp[data-w="'+wi+'"]');if(x)x.classList.add('hl')}}
 function offsets(l){let pos=0;return l.pairs.map(p=>{const i=l.en.indexOf(p[0],pos);const at=i<0?pos:i;pos=at+p[0].length;return at})}
@@ -578,6 +677,7 @@ $('bbAud').addEventListener('pause',()=>{if(curLesson()&&speaking){speaking=fals
 document.querySelectorAll('#bbSeg button').forEach(b=>b.onclick=()=>{stopSay();bbStep=b.dataset.s;renderBb()});
 $('bbTP').onclick=()=>{S.bbP=!(S.bbP!==false);save();renderBb()};
 $('bbTU').onclick=()=>{S.bbU=!(S.bbU!==false);save();renderBb()};
+$('bbPos').onclick=()=>{S.bbPos=!S.bbPos;save();renderBb()};
 document.querySelectorAll('#bbL [data-r]').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;S.bbRate=rate;save();renderBb()});
 $('bbLoop').onclick=()=>{bbLoop=!bbLoop;renderBb()};
 $('bbDDone').onclick=()=>{const o=bbW();if(!o.d){o.d=true;bbMarkDay();save();toast('Розбір зараховано ✓')}renderBbProg()};
@@ -591,11 +691,13 @@ $('bbAud').addEventListener('ended',()=>bbListened());
 aud.addEventListener('play',()=>{try{$('bbAud').pause()}catch(e){}msFor(aud,SKIP,'Pimsleur '+lname(playId||S.cur))});
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));curTab=b.dataset.t;header();
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+b.dataset.t));window.scrollTo(0,0);if(b.dataset.t==='today')drawHero();if(b.dataset.t==='hw')fitHw();if(b.dataset.t==='track')renderTrack();if(b.dataset.t==='words')renderWords()});
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+b.dataset.t));window.scrollTo(0,0);if(b.dataset.t==='today')drawHero();if(b.dataset.t==='hw')fitHw();if(b.dataset.t==='track')renderTrack();if(b.dataset.t==='words')renderWords();paintSel()});
 
 const WI=[0,1,3,7,14,30,60],NEW_PER_DAY=10;let wSess=null,wIdx=0,wFlip=false,wDone=0;
 const addDays=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return iso(d)};
-function wordList(){const seen={},out=[],t=today();(D.homework||[]).filter(h=>{const o=hwOpen(h);return !o||t>=o}).forEach(h=>(h.words||[]).forEach(s=>{const p=String(s).split(/\s+[—–-]\s+/);if(p.length<2)return;
+function wordList(){const seen={},out=[],t=today();
+  (S.myCards||[]).forEach(c=>{const en=String(c.en||'').trim(),id=en.toLowerCase();if(!en||seen[id])return;seen[id]=1;out.push({id,en,ipa:'',ru:String(c.uk||'').trim(),ex:String(c.ex||'').trim(),exAu:c.au||'',mine:1})});
+(D.homework||[]).filter(h=>{const o=hwOpen(h);return !o||t>=o}).forEach(h=>(h.words||[]).forEach(s=>{const p=String(s).split(/\s+[—–-]\s+/);if(p.length<2)return;
   let en=p[0].trim(),ipa='';const m=en.match(/^(.*?)\s*[\/\[]([^\/\]]+)[\/\]]\s*$/);if(m){en=m[1].trim();ipa=m[2].trim()}
   const id=en.toLowerCase();if(!en||seen[id])return;seen[id]=1;out.push({id,en,ipa,ru:p[1].trim(),ex:p.slice(2).join(' — ').trim()})}));
   (D.cards||[]).forEach(c=>{const en=String(c.en||'').trim(),id=en.toLowerCase();if(!en||seen[id])return;seen[id]=1;out.push({id,en,ipa:'',ru:String(c.uk||'').trim(),ex:String(c.ex||'').trim()})});return out}
@@ -656,7 +758,7 @@ function renderWords(){const q=wQueue(),box=$('wCard');
     box.innerHTML='<h2>На сьогодні все ✓</h2><div class="m">'+(wDone?'Пройдено карток: '+wDone+'. ':'')+(nx?'Наступне повторення: '+esc(nx.split('-').reverse().slice(0,2).join('.'))+'.':'')+'</div>'+(q.newTotal>q.nw.length?'<button class="btn" id="wMore">Ще 5 нових слів (залишилось '+(q.newTotal-q.nw.length)+')</button>':'')+(q.all.length?'<button class="btn sec" id="wPrac">Тренування: усі слова ще раз</button><div class="m" style="margin-top:4px">Тренування не змінює розклад повторень — просто послухати й повторити.</div>':'')+'<button class="btn sec" id="wAgain">Перевірити нові картки</button>';
     $('wAgain').onclick=()=>{wSess=null;renderWords()};if($('wPrac'))$('wPrac').onclick=()=>{wSess=q.all.slice().sort(()=>Math.random()-.5);wIdx=0;wFlip=false;wDone=0;wPractice=true;audLookup(wSess.map(audKey)).then(()=>renderWords());renderWords()};if($('wMore'))$('wMore').onclick=()=>{const t=today(),used=Object.values(wSt()).filter(x=>x.first===t).length;S.wExtra={[t]:Math.max(0,used-NEW_PER_DAY)+5};save();wSess=null;renderWords();renderWordsToday()};return}
   const w0=wSess[wIdx],w=q.all.find(x=>x.id===w0.id)||w0,s=wSt()[w.id]||{box:0,n:0},ru=true;
-  const ak=audKey(w),known=!ak||(ak in AUD),url=wordUrl(w),exUrl=cardUrl(w.ex);
+  const ak=audKey(w),known=!ak||(ak in AUD),url=wordUrl(w),exUrl=cardUrl(w.ex)||w.exAu||'';
   const say=url?'<button class="wsay" data-say="1" aria-label="Слухати">🔊</button><button class="wsay slow" data-say="1" data-slow="1" aria-label="Повільно">🐢</button>'
     :(known?'<div class="m" style="font-size:12px">запису вимови немає</div>':'<div class="m" style="font-size:12px">шукаю запис вимови…</div>');
   let h='<div class="m" style="text-align:center">'+(wIdx+1)+' з '+wSess.length+(wPractice?' · тренування':(s.n?'':' · нове слово'))+'</div>';
@@ -686,7 +788,7 @@ renderAll();
 refreshHas().then(loadCur);
 loadVoices();setTimeout(loadVoices,800);
 $('wVoice').onchange=function(){try{if(this.value)localStorage.setItem(KEY+'-voice',this.value);else localStorage.removeItem(KEY+'-voice')}catch(e){}sayEn('Hello! This is the text of the week.')};
-const APP_VER='2026-11-29a';
+const APP_VER='2026-11-30b';
 document.addEventListener('focusin',e=>{if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))document.body.classList.add('typing')});
 document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!/^(TEXTAREA|INPUT)$/.test(a.tagName)){document.body.classList.remove('typing');const y=window.scrollY;window.scrollTo(0,y+1);window.scrollTo(0,y)}},120));
 function checkUpdate(){try{fetch('index.html?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER='([^']+)'/);
