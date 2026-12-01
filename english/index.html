@@ -131,6 +131,9 @@ body.selon{padding-bottom:calc(250px + env(safe-area-inset-bottom))}
 .wp.hl .e,.wp.hl .t{background:var(--sun);color:#3a2a00}.uk{color:var(--mu);font-size:15px;margin-top:6px}.nopairs .t{display:none}.nouk .uk{display:none}
 .sp{font-size:24px;line-height:1.6;margin:10px 0}.sp span{cursor:pointer;border-radius:6px}.sp span.hl{background:var(--sun);color:#3a2a00}
 .bbprog{display:flex;gap:8px}.bbprog span{flex:1;text-align:center;padding:9px 4px;border-radius:12px;background:var(--s0);font-size:14px;color:var(--mu)}.bbprog span.ok{background:var(--okbg);color:var(--sea);font-weight:700}
+.wnew{text-align:center;margin-top:10px}.wnew{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coralD)}
+.wlisten{text-align:center;margin:26px 0 8px}.wlisten .wsay{width:76px;height:76px;font-size:32px}.wlisten .wsay.slow{width:52px;height:52px;font-size:22px;vertical-align:12px}
+.hw1{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}.hw1:first-of-type{border-top:0}.hw1 .pill2{font-size:13px;padding:5px 10px;flex:none}
 .wfront{font-size:34px;font-weight:800;text-align:center;font-family:var(--hf);line-height:1.15;margin:20px 0 4px}
 .wipa{text-align:center;color:var(--mu);font-size:18px;margin-bottom:6px}
 .wback{font-size:24px;text-align:center;color:var(--sea);font-weight:700;margin-top:10px}
@@ -241,13 +244,14 @@ body.selon{padding-bottom:calc(250px + env(safe-area-inset-bottom))}
 <section class="tab" id="t-words">
   <div class="card" id="wStats"></div>
   <div class="card" id="wCard"></div>
+  <div class="card hide" id="wHardBox"></div>
   <div class="card">
     <h2>Як це працює</h2>
     <div class="m">Слова беруться з домашки. Спершу скажи слово вголос, потім натисни 🔊 і порівняй.<br>
 🔊 — справжній запис вимови носія мови (американська), 🐢 — той самий запис повільніше. Якщо запису для слова чи фрази немає, кнопок немає — щоб не запам’ятати неправильно.<br>
-«Знаю» — картка повернеться пізніше: через 1 день, 3 дні, тиждень, 2 тижні, місяць. «Не пам’ятаю» — покажеться ще раз наприкінці і завтра.<br>
+Нове слово спершу — знайомство: послухай, подивись приклад і повтори вголос; перевірка — за кілька карток.<br>«Знаю» — картка повернеться пізніше: через 1 день, 3 дні, тиждень, 2 тижні, місяць. «Не пам’ятаю» — слово повернеться за 3–4 картки (поки не згадаєш) і завтра.<br>Іноді картка — на слух: звучить слово, скажи, що воно означає.<br>Слова, які забуваєш 3 і більше разів, — у списку «Важкі слова»: їх можна одразу спитати в Claude.<br>
 «Вивчено» — слово, яке ти згадала 4 рази поспіль з перервами (приблизно за 2 тижні).<br>
-Коли слово вже добре знаєш, картка іноді показує переклад — тоді згадай англійське слово. До 10 нових слів на день.</div>
+До 10 нових слів на день.</div>
     <div class="m" style="margin-top:8px;font-size:12px">Записи вимови: Wikimedia Commons / Wiktionary (CC BY-SA).</div>
   </div>
 </section>
@@ -588,8 +592,8 @@ $('selBar').onclick=e=>{const b=e.target.closest('[data-sb]');if(!b||b.disabled)
   bbMode=m;renderDec();const ed=$('sbEd');if(!ed)return;if(m==='q'){try{$('edQ').focus()}catch(e){}}
   try{ed.scrollIntoView({block:'center'})}catch(e){}};
 function qText(){const open=(S.bbQ||[]).filter(q=>!q.done);
-  return 'Мої питання з Біркенбіль (розбір тексту). Поясни простими словами, я на рівні A1/A2, і дай 1–2 приклади до кожного:\n\n'+
-    open.map((q,i)=>(i+1)+'. «'+q.en+'» — у реченні: "'+q.s+'"'+(q.uk?'\n   Переклад речення: '+q.uk:'')+'\n   Питання: '+(q.q||'що це і чому тут так?')+'\n   ('+q.src+')').join('\n\n')}
+  return 'Мої питання з англійської (розбір текстів і картки слів). Поясни простими словами, я на рівні A1/A2, і дай 1–2 приклади до кожного:\n\n'+
+    open.map((q,i)=>(i+1)+'. «'+q.en+'» — у реченні: "'+q.s+'"'+(q.uk?'\n   '+(q.k==='words'?'Переклад слова: ':'Переклад речення: ')+q.uk:'')+'\n   Питання: '+(q.q||'що це і чому тут так?')+'\n   ('+q.src+')').join('\n\n')}
 function renderBbQ(){const box=$('bbQBox'),all=S.bbQ||[],open=all.filter(q=>!q.done),done=all.filter(q=>q.done);
   box.classList.toggle('hide',!all.length||bbStep!=='d');if(!all.length)return;
   const item=(q,i)=>'<div class="qi'+(q.done?' qdone':'')+'"><div class="qf">'+(i!=null?(i+1)+'. ':'')+'«'+esc(q.en)+'»</div><div class="qs">'+esc(q.s)+'</div>'+
@@ -717,7 +721,7 @@ function renderVoicePick(){const el=$('wVoice');if(!el)return;if(!VOICES.length)
   el.innerHTML=VOICES.slice().sort((a,b)=>scoreV(b)-scoreV(a)).map(v=>'<option value="'+esc(v.name)+'"'+(cur&&v.name===cur.name?' selected':'')+'>'+esc(v.name)+' · '+esc(v.lang)+'</option>').join('')}
 try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 function sayEn(txt,slow){if(!txt)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=slow?0.5:0.85;const v=enVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){toast('Озвучка тут недоступна')}}
-let AUD={},wAgain=new Set(),wPractice=false;try{AUD=JSON.parse(localStorage.getItem(KEY+'-aud2'))||{}}catch(e){}
+let AUD={},wAgain=new Map(),wGraded=new Set(),wAuto='',wPractice=false;try{AUD=JSON.parse(localStorage.getItem(KEY+'-aud2'))||{}}catch(e){}
 const audKey=w=>{const e=w.en.trim().toLowerCase();return /\s/.test(e)?'':e.replace(/[^a-z'\-]/g,'')};
 let audBatch=null;
 // Live US recordings from Wikimedia Commons (files "En-us-<word>.ogg", played as their MP3 version). One request for all words.
@@ -749,32 +753,53 @@ function preloadWord(w){const u=wordUrl(w);if(u)getA(u)}
 function playUrl(u,slow){if(!u)return;try{WA&&WA.pause()}catch(e){}const a=getA(u);WA=a;try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}try{a.currentTime=0}catch(e){}a.playbackRate=slow?0.6:1;a.play().then(()=>{a.playbackRate=slow?0.6:1}).catch(()=>{})}
 function playWord(w,slow){const u=wordUrl(w);if(!u)return;try{WA&&WA.pause()}catch(e){}const a=getA(u);WA=a;try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
   try{a.currentTime=0}catch(e){}a.playbackRate=slow?0.6:1;a.play().then(()=>{a.playbackRate=slow?0.6:1}).catch(()=>{})}
-function wStart(){const q=wQueue();wSess=q.due.concat(q.nw);wIdx=0;wFlip=false;wDone=0;wAgain=new Set();if(wSess.length)wordAudio(wSess[0])}
-function renderWords(){const q=wQueue(),box=$('wCard');
+function wStart(){const q=wQueue();wSess=q.due.concat(q.nw.map(w=>Object.assign({},w,{k:'intro'})));wIdx=0;wFlip=false;wDone=0;wAgain=new Map();wGraded=new Set();wAuto='';if(wSess.length)wordAudio(wSess[0])}
+// put a word back into the session 3 cards later (or at the end)
+const wLater=(w,k)=>wSess.splice(Math.min(wSess.length,wIdx+4),0,Object.assign({},w,{k}));
+const HARD_BAD=3;
+function renderHard(){const el=$('wHardBox');if(!el)return;const ws=wSt(),L=wordList().filter(w=>(ws[w.id]||{}).bad>=HARD_BAD&&(ws[w.id]||{}).box<4);
+  el.classList.toggle('hide',!L.length);if(!L.length)return;const asked=en=>(S.bbQ||[]).some(q=>q.k==='words'&&q.en===en&&!q.done);
+  el.innerHTML='<h2>Важкі слова</h2><div class="m">Ці слова ти забувала '+HARD_BAD+' і більше разів. Спитай Claude на уроці — він дасть асоціацію й приклади, щоб слово «сіло».</div>'+
+    L.map(w=>'<div class="hw1"><div class="grow"><b>'+esc(w.en)+'</b> — '+esc(w.ru)+'<div class="m" style="font-size:12px">забула '+ws[w.id].bad+' р.</div></div>'+
+      (asked(w.en)?'<span class="m" style="font-size:13px">у питаннях ✓</span>':'<button class="pill2" data-ask="'+esc(w.id)+'">❓ Спитати Claude</button>')+'</div>').join('');
+  el.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{const w=L.find(x=>x.id===b.dataset.ask);if(!w)return;
+    S.bbQ=(S.bbQ||[]).concat([{id:Date.now().toString(36),k:'words',src:'Слова (картки)',l:-1,a:0,b:0,en:w.en,s:w.ex||'',uk:w.ru,q:'Я постійно забуваю це слово. Дай асоціацію, як запам’ятати, і 2 простих приклади.',d:today(),done:false}]);
+    save();toast('Додано в «Мої питання» (Біркенбіль) ✓');renderHard()})}
+function renderWords(){const q=wQueue(),box=$('wCard');renderHard();
   $('wStats').innerHTML='<div class="stats"><div><b>'+q.due.length+'</b><span class="lab">повторити</span></div><div><b>'+q.nw.length+'</b><span class="lab">нових сьогодні</span></div><div><b>'+q.learned+' / '+q.all.length+'</b><span class="lab">вивчено</span></div></div>'+(wSess&&wSess.length&&!wPractice?'<div class="bar"><i style="width:'+Math.round(Math.min(wIdx,wSess.length)/wSess.length*100)+'%;background:var(--sea)"></i></div>':'');
   if(!q.all.length){box.innerHTML='<h2>Слів ще немає</h2><div class="m">Нові слова з домашки з’являться тут після уроку.</div>';return}
   if(!wSess)wStart();
   if(wIdx>=wSess.length){wPractice=false;const nx=Object.values(wSt()).map(x=>x.due).filter(d=>d>today()).sort()[0];
     box.innerHTML='<h2>На сьогодні все ✓</h2><div class="m">'+(wDone?'Пройдено карток: '+wDone+'. ':'')+(nx?'Наступне повторення: '+esc(nx.split('-').reverse().slice(0,2).join('.'))+'.':'')+'</div>'+(q.newTotal>q.nw.length?'<button class="btn" id="wMore">Ще 5 нових слів (залишилось '+(q.newTotal-q.nw.length)+')</button>':'')+(q.all.length?'<button class="btn sec" id="wPrac">Тренування: усі слова ще раз</button><div class="m" style="margin-top:4px">Тренування не змінює розклад повторень — просто послухати й повторити.</div>':'')+'<button class="btn sec" id="wAgain">Перевірити нові картки</button>';
     $('wAgain').onclick=()=>{wSess=null;renderWords()};if($('wPrac'))$('wPrac').onclick=()=>{wSess=q.all.slice().sort(()=>Math.random()-.5);wIdx=0;wFlip=false;wDone=0;wPractice=true;audLookup(wSess.map(audKey)).then(()=>renderWords());renderWords()};if($('wMore'))$('wMore').onclick=()=>{const t=today(),used=Object.values(wSt()).filter(x=>x.first===t).length;S.wExtra={[t]:Math.max(0,used-NEW_PER_DAY)+5};save();wSess=null;renderWords();renderWordsToday()};return}
-  const w0=wSess[wIdx],w=q.all.find(x=>x.id===w0.id)||w0,s=wSt()[w.id]||{box:0,n:0},ru=true;
+  const w0=wSess[wIdx],w=Object.assign({},q.all.find(x=>x.id===w0.id)||w0,{k:w0.k}),s=wSt()[w.id]||{box:0,n:0};
   const ak=audKey(w),known=!ak||(ak in AUD),url=wordUrl(w),exUrl=cardUrl(w.ex)||w.exAu||'';
+  // kind of card: intro (new word: see + hear), listen (hear → meaning), uk (meaning → say in English)
+  const kind=wPractice?'uk':w.k==='intro'&&!wSt()[w.id]?'intro':(url&&s.n%2===1&&w.k!=='rep'?'listen':'uk');
   const say=url?'<button class="wsay" data-say="1" aria-label="Слухати">🔊</button><button class="wsay slow" data-say="1" data-slow="1" aria-label="Повільно">🐢</button>'
     :(known?'<div class="m" style="font-size:12px">запису вимови немає</div>':'<div class="m" style="font-size:12px">шукаю запис вимови…</div>');
-  let h='<div class="m" style="text-align:center">'+(wIdx+1)+' з '+wSess.length+(wPractice?' · тренування':(s.n?'':' · нове слово'))+'</div>';
-  if(!wFlip){h+=ru?'<div class="wfront">'+esc(w.ru)+'</div><div class="m" style="text-align:center">Згадай і скажи англійською</div>'
-                 :'<div class="wfront">'+esc(w.en)+'</div>'+(w.ipa?'<div class="wipa">/'+esc(w.ipa)+'/</div>':'')+'<div style="text-align:center">'+say+'</div>';
+  const exHtml=w.ex?'<div class="wex">'+esc(w.ex)+(exUrl?' <button class="wsay sm" data-ex="1" aria-label="Слухати приклад">🔊</button>':'')+'</div>':'';
+  const full='<div class="wfront">'+esc(w.en)+'</div>'+(w.ipa?'<div class="wipa">/'+esc(w.ipa)+'/</div>':'')+'<div style="text-align:center">'+say+'</div><div class="wback">'+esc(w.ru)+'</div>'+exHtml;
+  const tag=wPractice?' · тренування':kind==='intro'?' · нове слово':w.k==='rep'?' · ще раз':kind==='listen'?' · на слух':'';
+  let h='<div class="m" style="text-align:center">'+(wIdx+1)+' з '+wSess.length+tag+'</div>';
+  if(kind==='intro'){h+='<div class="wnew">Знайомство</div>'+full+'<div class="m" style="text-align:center;margin-top:6px">Послухай і повтори вголос 2–3 рази. Перевіримо за кілька карток.</div><button class="btn" id="wIntro">Далі</button>'}
+  else if(!wFlip){h+=kind==='listen'?'<div class="wlisten">'+say+'</div><div class="m" style="text-align:center">Послухай і скажи, що це означає</div>'
+                   :'<div class="wfront">'+esc(w.ru)+'</div><div class="m" style="text-align:center">Згадай і скажи англійською</div>';
     h+='<button class="btn" id="wShow">Показати відповідь</button>'}
-  else{h+='<div class="wfront">'+esc(w.en)+'</div>'+(w.ipa?'<div class="wipa">/'+esc(w.ipa)+'/</div>':'')+'<div style="text-align:center">'+say+'</div><div class="wback">'+esc(w.ru)+'</div>'+(w.ex?'<div class="wex">'+esc(w.ex)+(exUrl?' <button class="wsay sm" data-ex="1" aria-label="Слухати приклад">🔊</button>':'')+'</div>':'')+
-    '<div class="btns"><button class="btn sec" id="wNo">Не пам’ятаю</button><button class="btn sec" id="wHard">Важко</button><button class="btn" id="wYes">Знаю</button></div>'}
+  else{h+=full+'<div class="btns"><button class="btn sec" id="wNo">Не пам’ятаю</button><button class="btn sec" id="wHard">Важко</button><button class="btn" id="wYes">Знаю</button></div>'}
   box.innerHTML=h;
   box.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>playWord(w,!!b.dataset.slow));box.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>playUrl(exUrl));
   if(url||exUrl){preloadWord(w);if(exUrl)getA(exUrl);const nx=wSess[wIdx+1];if(nx)preloadWord(q.all.find(x=>x.id===nx.id)||nx)}
   if(!known){const id=w.id;wordAudio(w).then(()=>{const c=wSess&&wSess[wIdx];if(c&&c.id===id)renderWords()})}
-  if(!wFlip){$('wShow').onclick=()=>{wFlip=true;renderWords();playWord(w)}}
-  else{const grade=g=>{if(wPractice){wIdx++;wFlip=false;renderWords();return}const ws=wSt(),t=today(),st=ws[w.id]||(ws[w.id]={box:0,n:0,ok:0,bad:0,first:t});st.n++;
-      if(g!=='again'){st.box=g==='good'?Math.min(WI.length-1,Math.max(1,st.box+1)):Math.max(1,st.box);st.ok++;st.due=addDays(t,WI[st.box]);const dd=WI[st.box];toast(st.box>=4?'✓ Вивчено! Повторимо через '+dd+' дн.':'✓ Наступний раз — через '+dd+' дн.')}
-      else{st.box=1;st.bad++;st.due=addDays(t,1);if(!wAgain.has(w.id)&&!wSess.slice(wIdx+1).some(x=>x.id===w.id)){wAgain.add(w.id);wSess.push(w);toast('Покажу ще раз наприкінці і завтра')}else toast('Повторимо завтра')}
+  const autoKey=wIdx+'|'+w.id+'|'+kind+'|'+wFlip;if(url&&(kind==='intro'||kind==='listen')&&!wFlip&&wAuto!==autoKey){wAuto=autoKey;playWord(w)}
+  if(kind==='intro'){$('wIntro').onclick=()=>{const t=today();wSt()[w.id]={box:0,n:0,ok:0,bad:0,first:t,due:t};wLater(w,'test');wIdx++;wFlip=false;save();renderWords();renderWordsToday()};return}
+  if(!wFlip){$('wShow').onclick=()=>{wFlip=true;renderWords();if(kind!=='listen')playWord(w)}}
+  else{const grade=g=>{if(wPractice){wIdx++;wFlip=false;renderWords();return}const ws=wSt(),t=today(),st=ws[w.id]||(ws[w.id]={box:0,n:0,ok:0,bad:0,first:t}),again=g==='again';
+      if(!wGraded.has(w.id)){wGraded.add(w.id);st.n++;   // only the first answer of the day changes the schedule
+        if(!again){st.box=g==='good'?Math.min(WI.length-1,Math.max(1,st.box+1)):Math.max(1,st.box);st.ok++;st.due=addDays(t,WI[st.box]);const dd=WI[st.box];toast(st.box>=4?'✓ Вивчено! Повторимо через '+dd+' дн.':'✓ Наступний раз — через '+dd+' дн.')}
+        else{st.box=1;st.bad++;st.due=addDays(t,1)}}
+      else if(!again)toast('✓ Тепер згадала! Повторимо завтра');
+      if(again){const n=wAgain.get(w.id)||0;if(n<3){wAgain.set(w.id,n+1);wLater(w,'rep');toast('Покажу ще раз за кілька карток')}else toast('Повторимо завтра')}
       st.last=t;wDone++;wIdx++;wFlip=false;if(wIdx>=wSess.length&&t>=START){const d=S.days[t]||(S.days[t]={});if(!d.words){d.words=true;toast('Слова на сьогодні — готово 🎉')}}
       save();renderWords();renderWordsToday()};
     $('wNo').onclick=()=>grade('again');$('wHard').onclick=()=>grade('hard');$('wYes').onclick=()=>grade('good')}}
@@ -788,7 +813,7 @@ renderAll();
 refreshHas().then(loadCur);
 loadVoices();setTimeout(loadVoices,800);
 $('wVoice').onchange=function(){try{if(this.value)localStorage.setItem(KEY+'-voice',this.value);else localStorage.removeItem(KEY+'-voice')}catch(e){}sayEn('Hello! This is the text of the week.')};
-const APP_VER='2026-11-30b';
+const APP_VER='2026-12-01a';
 document.addEventListener('focusin',e=>{if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))document.body.classList.add('typing')});
 document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!/^(TEXTAREA|INPUT)$/.test(a.tagName)){document.body.classList.remove('typing');const y=window.scrollY;window.scrollTo(0,y+1);window.scrollTo(0,y)}},120));
 function checkUpdate(){try{fetch('index.html?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER='([^']+)'/);
