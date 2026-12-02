@@ -504,14 +504,19 @@ $('ptEdit').onblur=()=>{if(L(S.cur).text){ptEditing=false;setTimeout(()=>renderP
 function fitTa(t){if(!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 function fitHw(){$('hwBox').querySelectorAll('textarea').forEach(fitTa)}
 function hwOpen(w){if(w.open)return w.open;if(!w.date)return '';const d=pd(w.date);d.setDate(d.getDate()+1);return iso(d)}
+let hwShowDone=false;
 function renderHw(){const H=D.homework||[];
   if(!H.length){$('hwBox').innerHTML='<div class="card"><h2>Поки що порожньо</h2><div class="m">Домашка з’явиться тут після уроку.</div></div>';return}
-  $('hwBox').innerHTML=H.slice().reverse().map(w=>{const a=S.ans[w.id]||{},op=hwOpen(w);
+  const L=H.slice().reverse(),isD=w=>!!(S.ans[w.id]||{})._done,act=L.filter(w=>!isD(w)),dn=L.filter(isD);
+  const card=w=>{const a=S.ans[w.id]||{},op=hwOpen(w);
     if(op&&today()<op){const tm=new Date();tm.setDate(tm.getDate()+1);return '<div class="card"><div class="m">'+esc(w.date)+'</div><h2 style="margin-top:2px">'+esc(w.title)+'</h2><div class="m">'+(op===iso(tm)?'Відкриється завтра':'Відкриється '+esc(op.split('-').reverse().join('.')))+' — зроби її тоді, з пам’яті.</div></div>'}
     return '<div class="card"><div class="m">'+esc(w.date)+(a._done?' <span class="pill">здано</span>':'')+'</div><h2 style="margin-top:2px">'+esc(w.title)+'</h2>'+
     (w.tasks||[]).map((t,i)=>'<div class="q"><div>'+(i+1)+'. '+esc(t.q)+'</div>'+(t.hint?'<button class="hintbtn" data-hint="1"><b>?</b>підказка</button><div class="m hide">'+esc(t.hint)+'</div>':'')+'<textarea data-w="'+esc(w.id)+'" data-i="'+i+'" placeholder="Твоя відповідь">'+esc(a[i]||'')+'</textarea></div>').join('')+
     ((w.words||[]).length?'<div class="q"><b>Нові слова</b><div class="m">'+w.words.map(esc).join('<br>')+'</div></div>':'')+
-    '<button class="btn" data-copy="'+esc(w.id)+'">Скопіювати відповіді для Claude</button><button class="btn sec" data-done="'+esc(w.id)+'">'+(a._done?'Зроблено ✓':'Позначити як зроблене')+'</button><div class="m" style="margin-top:8px">Скопіюй відповіді й встав у чат уроку — Claude їх перевірить. «Позначити як зроблене» — домашка зарахується в трекері.</div></div>'}).join('');
+    '<button class="btn" data-copy="'+esc(w.id)+'">Скопіювати відповіді для Claude</button><button class="btn sec" data-done="'+esc(w.id)+'">'+(a._done?'Зроблено ✓':'Позначити як зроблене')+'</button><div class="m" style="margin-top:8px">Скопіюй відповіді й встав у чат уроку — Claude їх перевірить. «Позначити як зроблене» — домашка зарахується в трекері і сховається вниз, у «Зроблені».</div></div>'};
+  $('hwBox').innerHTML=(act.length?act.map(card).join(''):'<div class="card"><h2>Усе зроблено ✓</h2><div class="m">Нова домашка з’явиться тут після уроку.</div></div>')+
+    (dn.length?'<button class="btn sec" id="hwDoneTog" style="width:100%">'+(hwShowDone?'Сховати зроблені':'Зроблені домашки: '+dn.length+' — показати')+'</button>'+(hwShowDone?dn.map(card).join(''):''):'');
+  if($('hwDoneTog'))$('hwDoneTog').onclick=()=>{hwShowDone=!hwShowDone;renderHw()};
   $('hwBox').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{const h=b.nextElementSibling,open=h.classList.toggle('hide');b.innerHTML=open?'<b>?</b>підказка':'<b>?</b>сховати'});
   fitHw();$('hwBox').querySelectorAll('textarea').forEach(t=>t.oninput=()=>{fitTa(t);const a=S.ans[t.dataset.w]||(S.ans[t.dataset.w]={});a[t.dataset.i]=t.value;save()});
   $('hwBox').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const w=H.find(x=>x.id===b.dataset.copy),a=S.ans[w.id]||{};
@@ -813,7 +818,7 @@ renderAll();
 refreshHas().then(loadCur);
 loadVoices();setTimeout(loadVoices,800);
 $('wVoice').onchange=function(){try{if(this.value)localStorage.setItem(KEY+'-voice',this.value);else localStorage.removeItem(KEY+'-voice')}catch(e){}sayEn('Hello! This is the text of the week.')};
-const APP_VER='2026-12-01a';
+const APP_VER='2026-12-02a';
 document.addEventListener('focusin',e=>{if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))document.body.classList.add('typing')});
 document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!/^(TEXTAREA|INPUT)$/.test(a.tagName)){document.body.classList.remove('typing');const y=window.scrollY;window.scrollTo(0,y+1);window.scrollTo(0,y)}},120));
 function checkUpdate(){try{fetch('index.html?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER='([^']+)'/);
