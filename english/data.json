@@ -1,5 +1,5 @@
 {
-  "week_text": {
+  "week_text": {"hidden": true, 
     "week": 2,
     "from": "2026-11-29",
     "theme": "Requests: hotel and café (can / can't)",
