@@ -462,6 +462,45 @@
         "What's the Wi-Fi password? /wʌts ðə ˈwaɪfaɪ ˈpæswɜːrd/ — Який пароль від Wi-Fi?",
         "Goodbye! /ɡʊdˈbaɪ/ — До побачення!"
       ]
+    },
+    {
+      "id": "hw-2026-12-02",
+      "date": "2026-12-02",
+      "title": "There is / there are + some / any",
+      "tasks": [
+        {
+          "q": "Опиши свою квартиру або номер у готелі: 4 речення з there is / there are — 2 «є» і 2 «немає».",
+          "hint": "There's a… / There are some… / There isn't a… / There aren't any…"
+        },
+        {
+          "q": "Встав is або are: 1) There ___ some coffee in the kitchen. 2) There ___ three towels in the bathroom. 3) ___ there any shops near here?",
+          "hint": "Каву й воду не рахують → is. Кілька речей → are."
+        },
+        {
+          "q": "Знайди й виправ помилки: 1) There is the supermarket near the hotel. 2) There are some water in the fridge. 3) Is there any supermarket near here? 4) There aren't any towel.",
+          "hint": "a після there is; вода → is; один супермаркет → a; множина → -s"
+        },
+        {
+          "q": "Переклади: 1) У номері немає гарячої води. 2) Тут поруч є банкомати? 3) Ви можете викликати мені таксі?",
+          "hint": "isn't any…; Are there any ATMs…?; call a taxi"
+        },
+        {
+          "q": "Щоденник: 2–3 речення про свою вулицю або район з there is / there are.",
+          "hint": "There's a… near my house. There aren't any…"
+        }
+      ],
+      "words": [
+        "towel /ˈtaʊəl/ — рушник — There aren't any towels in the room.",
+        "pillow /ˈpɪloʊ/ — подушка — Can I have a pillow, please?",
+        "fridge /frɪdʒ/ — холодильник — Is there a fridge in the room?",
+        "hot water /hɑːt ˈwɔːtər/ — гаряча вода — There isn't any hot water.",
+        "bathroom /ˈbæθruːm/ — ванна кімната — There are some towels in the bathroom.",
+        "milk /mɪlk/ — молоко — There isn't any milk in the fridge.",
+        "ATM /ˌeɪ tiː ˈem/ — банкомат — Are there any ATMs near here?",
+        "near here /nɪr hɪr/ — тут поруч — Is there a supermarket near here?",
+        "call a taxi /kɔːl ə ˈtæksi/ — викликати таксі — Can you call a taxi for me?",
+        "There's a problem. /ðerz ə ˈprɑːbləm/ — Є проблема."
+      ]
     }
   ]
 }
