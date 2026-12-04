@@ -1,14 +1,13 @@
 {
-  "week_text": {"hidden": true, 
-    "week": 2,
-    "from": "2026-11-29",
-    "theme": "Requests: hotel and café (can / can't)",
-    "title": "Can I…?",
-    "audio": "audio/week-02.mp3",
-    "text": "Good evening! Can I check in, please? Of course. Can I see your passport? Here you are. Can I have breakfast here? Yes, you can. Breakfast is from seven to ten. Great! Can you help me with my bag? Hello! Can I have a coffee and a croissant, please? Sorry, we can't take cards. We only take cash. No problem. Can I have the bill, please?",
+  "week_text": {
+    "week": 3,
+    "from": "2026-12-06",
+    "theme": "Airport: check-in and luggage",
+    "title": "At the airport",
+    "text": "Good morning! Can I see your ticket, please? Here you are. And here is my passport. Thank you. Do you have any luggage? Yes, I have one bag. Is there a window seat? Yes, there is. Your seat is twelve A. The flight leaves at ten. Your gate is five. Thank you! Is there a café near the gate? Yes, there is. Have a good flight!",
     "lines": [
       {
-        "en": "Good evening! Can I check in, please?",
+        "en": "Good morning! Can I see your ticket, please?",
         "pairs": [
           [
             "Good",
@@ -16,40 +15,9 @@
             "adj"
           ],
           [
-            "evening!",
-            "вечір!",
+            "morning!",
+            "ранок!",
             "n"
-          ],
-          [
-            "Can",
-            "можу",
-            "mod"
-          ],
-          [
-            "I",
-            "я",
-            "pr"
-          ],
-          [
-            "check in,",
-            "заселитися,",
-            "v"
-          ],
-          [
-            "please?",
-            "будь ласка?",
-            "int"
-          ]
-        ],
-        "uk": "Добрий вечір! Можна заселитися?"
-      },
-      {
-        "en": "Of course. Can I see your passport?",
-        "pairs": [
-          [
-            "Of course.",
-            "звісно.",
-            "adv"
           ],
           [
             "Can",
@@ -72,15 +40,20 @@
             "pr"
           ],
           [
-            "passport?",
-            "паспорт?",
+            "ticket,",
+            "квиток,",
             "n"
+          ],
+          [
+            "please?",
+            "будь ласка?",
+            "int"
           ]
         ],
-        "uk": "Звісно. Можна ваш паспорт?"
+        "uk": "Доброго ранку! Можна ваш квиток, будь ласка?"
       },
       {
-        "en": "Here you are. Can I have breakfast here?",
+        "en": "Here you are. And here is my passport.",
         "pairs": [
           [
             "Here",
@@ -98,9 +71,81 @@
             "v"
           ],
           [
-            "Can",
-            "можу",
-            "mod"
+            "And",
+            "і",
+            "conj"
+          ],
+          [
+            "here",
+            "ось",
+            "adv"
+          ],
+          [
+            "is",
+            "є",
+            "v"
+          ],
+          [
+            "my",
+            "мій",
+            "pr"
+          ],
+          [
+            "passport.",
+            "паспорт.",
+            "n"
+          ]
+        ],
+        "uk": "Ось, будь ласка. А ось мій паспорт."
+      },
+      {
+        "en": "Thank you. Do you have any luggage?",
+        "pairs": [
+          [
+            "Thank",
+            "дякую",
+            "v"
+          ],
+          [
+            "you.",
+            "вам.",
+            "pr"
+          ],
+          [
+            "Do",
+            "(питання)",
+            "v"
+          ],
+          [
+            "you",
+            "ви",
+            "pr"
+          ],
+          [
+            "have",
+            "маєте",
+            "v"
+          ],
+          [
+            "any",
+            "якийсь",
+            "det"
+          ],
+          [
+            "luggage?",
+            "багаж?",
+            "n"
+          ]
+        ],
+        "uk": "Дякую. У вас є багаж?"
+      },
+      {
+        "en": "Yes, I have one bag.",
+        "pairs": [
+          [
+            "Yes,",
+            "так,",
+            "int"
           ],
           [
             "I",
@@ -109,24 +154,55 @@
           ],
           [
             "have",
-            "мати",
+            "маю",
             "v"
           ],
           [
-            "breakfast",
-            "сніданок",
+            "one",
+            "одну",
+            "num"
+          ],
+          [
+            "bag.",
+            "сумку.",
+            "n"
+          ]
+        ],
+        "uk": "Так, у мене одна сумка."
+      },
+      {
+        "en": "Is there a window seat?",
+        "pairs": [
+          [
+            "Is",
+            "є",
+            "v"
+          ],
+          [
+            "there",
+            "(там)",
+            "adv"
+          ],
+          [
+            "a",
+            "(одне)",
+            "art"
+          ],
+          [
+            "window",
+            "віконне",
             "n"
           ],
           [
-            "here?",
-            "тут?",
-            "adv"
+            "seat?",
+            "місце?",
+            "n"
           ]
         ],
-        "uk": "Ось, будь ласка. А можна тут поснідати?"
+        "uk": "Є місце біля вікна?"
       },
       {
-        "en": "Yes, you can. Breakfast is from seven to ten.",
+        "en": "Yes, there is. Your seat is twelve A.",
         "pairs": [
           [
             "Yes,",
@@ -134,18 +210,23 @@
             "int"
           ],
           [
-            "you",
-            "ви",
+            "there",
+            "(там)",
+            "adv"
+          ],
+          [
+            "is.",
+            "є.",
+            "v"
+          ],
+          [
+            "Your",
+            "ваше",
             "pr"
           ],
           [
-            "can.",
-            "можете.",
-            "mod"
-          ],
-          [
-            "Breakfast",
-            "сніданок",
+            "seat",
+            "місце",
             "n"
           ],
           [
@@ -154,111 +235,142 @@
             "v"
           ],
           [
-            "from",
-            "з",
-            "prep"
-          ],
-          [
-            "seven",
-            "сьомої",
+            "twelve",
+            "дванадцять",
             "num"
           ],
           [
-            "to",
-            "до",
+            "A.",
+            "А.",
+            "n"
+          ]
+        ],
+        "uk": "Так, є. Ваше місце 12A."
+      },
+      {
+        "en": "The flight leaves at ten. Your gate is five.",
+        "pairs": [
+          [
+            "The",
+            "(цей)",
+            "art"
+          ],
+          [
+            "flight",
+            "рейс",
+            "n"
+          ],
+          [
+            "leaves",
+            "вилітає",
+            "v"
+          ],
+          [
+            "at",
+            "о",
             "prep"
           ],
           [
             "ten.",
-            "десятої.",
+            "десятій.",
+            "num"
+          ],
+          [
+            "Your",
+            "ваш",
+            "pr"
+          ],
+          [
+            "gate",
+            "вихід",
+            "n"
+          ],
+          [
+            "is",
+            "є",
+            "v"
+          ],
+          [
+            "five.",
+            "п'ять.",
             "num"
           ]
         ],
-        "uk": "Так, можна. Сніданок із сьомої до десятої."
+        "uk": "Рейс вилітає о десятій. Ваш вихід — номер п'ять."
       },
       {
-        "en": "Great! Can you help me with my bag?",
+        "en": "Thank you! Is there a café near the gate?",
         "pairs": [
           [
-            "Great!",
-            "чудово!",
-            "adj"
-          ],
-          [
-            "Can",
-            "можете",
-            "mod"
-          ],
-          [
-            "you",
-            "ви",
-            "pr"
-          ],
-          [
-            "help",
-            "допомогти",
+            "Thank",
+            "дякую",
             "v"
           ],
           [
-            "me",
-            "мені",
+            "you!",
+            "вам!",
             "pr"
           ],
           [
-            "with",
-            "з",
-            "prep"
-          ],
-          [
-            "my",
-            "моєю",
-            "pr"
-          ],
-          [
-            "bag?",
-            "сумкою?",
-            "n"
-          ]
-        ],
-        "uk": "Чудово! Допоможете мені із сумкою?"
-      },
-      {
-        "en": "Hello! Can I have a coffee and a croissant, please?",
-        "pairs": [
-          [
-            "Hello!",
-            "привіт!",
-            "int"
-          ],
-          [
-            "Can",
-            "можу",
-            "mod"
-          ],
-          [
-            "I",
-            "я",
-            "pr"
-          ],
-          [
-            "have",
-            "мати",
+            "Is",
+            "є",
             "v"
+          ],
+          [
+            "there",
+            "(там)",
+            "adv"
           ],
           [
             "a",
-            "(одну)",
+            "(одне)",
             "art"
           ],
           [
-            "coffee",
-            "каву",
+            "café",
+            "кафе",
             "n"
           ],
           [
-            "and",
-            "і",
-            "conj"
+            "near",
+            "біля",
+            "prep"
+          ],
+          [
+            "the",
+            "(цього)",
+            "art"
+          ],
+          [
+            "gate?",
+            "виходу?",
+            "n"
+          ]
+        ],
+        "uk": "Дякую! Біля виходу є кафе?"
+      },
+      {
+        "en": "Yes, there is. Have a good flight!",
+        "pairs": [
+          [
+            "Yes,",
+            "так,",
+            "int"
+          ],
+          [
+            "there",
+            "(там)",
+            "adv"
+          ],
+          [
+            "is.",
+            "є.",
+            "v"
+          ],
+          [
+            "Have",
+            "майте",
+            "v"
           ],
           [
             "a",
@@ -266,117 +378,21 @@
             "art"
           ],
           [
-            "croissant,",
-            "круасан,",
-            "n"
+            "good",
+            "гарний",
+            "adj"
           ],
           [
-            "please?",
-            "будь ласка?",
-            "int"
-          ]
-        ],
-        "uk": "Добрий день! Можна каву й круасан, будь ласка?"
-      },
-      {
-        "en": "Sorry, we can't take cards. We only take cash.",
-        "pairs": [
-          [
-            "Sorry,",
-            "вибачте,",
-            "int"
-          ],
-          [
-            "we",
-            "ми",
-            "pr"
-          ],
-          [
-            "can't",
-            "не можемо",
-            "mod"
-          ],
-          [
-            "take",
-            "брати",
-            "v"
-          ],
-          [
-            "cards.",
-            "картки.",
-            "n"
-          ],
-          [
-            "We",
-            "ми",
-            "pr"
-          ],
-          [
-            "only",
-            "тільки",
-            "adv"
-          ],
-          [
-            "take",
-            "беремо",
-            "v"
-          ],
-          [
-            "cash.",
-            "готівку.",
+            "flight!",
+            "політ!",
             "n"
           ]
         ],
-        "uk": "Вибачте, ми не приймаємо картки. Тільки готівку."
-      },
-      {
-        "en": "No problem. Can I have the bill, please?",
-        "pairs": [
-          [
-            "No",
-            "ніяка",
-            "det"
-          ],
-          [
-            "problem.",
-            "проблема.",
-            "n"
-          ],
-          [
-            "Can",
-            "можу",
-            "mod"
-          ],
-          [
-            "I",
-            "я",
-            "pr"
-          ],
-          [
-            "have",
-            "мати",
-            "v"
-          ],
-          [
-            "the",
-            "(той)",
-            "art"
-          ],
-          [
-            "bill,",
-            "рахунок,",
-            "n"
-          ],
-          [
-            "please?",
-            "будь ласка?",
-            "int"
-          ]
-        ],
-        "uk": "Без проблем. Можна рахунок, будь ласка?"
+        "uk": "Так, є. Гарного польоту!"
       }
     ],
-    "timing": "audio/week-02.json"
+    "audio": "audio/week-03.mp3",
+    "timing": "audio/week-03.json"
   },
   "homework": [
     {
@@ -500,6 +516,45 @@
         "near here /nɪr hɪr/ — тут поруч — Is there a supermarket near here?",
         "call a taxi /kɔːl ə ˈtæksi/ — викликати таксі — Can you call a taxi for me?",
         "There's a problem. /ðerz ə ˈprɑːbləm/ — Є проблема."
+      ]
+    },
+    {
+      "id": "hw-2026-12-04",
+      "date": "2026-12-04",
+      "title": "Present simple: I work / she works",
+      "tasks": [
+        {
+          "q": "Напиши 5 речень про свій звичайний день: коли встаєш, де працюєш, що п'єш, куди ходиш.",
+          "hint": "I get up at… / I work… / I drink… / I go to…"
+        },
+        {
+          "q": "Встав правильну форму: 1) My husband ___ (live) in Odesa. 2) She ___ (go) to work at nine. 3) I ___ (not / drink) coffee. 4) He ___ (not / work) on Sunday.",
+          "hint": "he/she → -s; don't / doesn't + дієслово без -s"
+        },
+        {
+          "q": "Зроби питання й дай коротку відповідь «так»: 1) You work from home. 2) She speaks English. 3) Your husband drinks tea.",
+          "hint": "Do you…? — Yes, I do. / Does she…? — Yes, she does."
+        },
+        {
+          "q": "Переклади: 1) О котрій ти починаєш роботу? 2) Твій чоловік працює з дому? — Ні. 3) Я живу в Україні. Це моя перша поїздка.",
+          "hint": "What time do you start…? / Does…? — No, he doesn't. / live in; trip"
+        },
+        {
+          "q": "Щоденник: 3 речення про свій ранок у present simple.",
+          "hint": "I get up at… Then I… I don't…"
+        }
+      ],
+      "words": [
+        "get up /ˌɡet ˈʌp/ — вставати — I get up at seven.",
+        "start work /stɑːrt wɜːrk/ — починати роботу — What time do you start work?",
+        "work from home /wɜːrk frəm hoʊm/ — працювати з дому — I work from home.",
+        "office /ˈɔːfɪs/ — офіс — He works in an office.",
+        "tea /tiː/ — чай — He drinks tea.",
+        "travel /ˈtrævəl/ — подорожувати — Do you travel a lot?",
+        "trip /trɪp/ — поїздка — It's my first trip.",
+        "gym /dʒɪm/ — спортзал — I go to the gym on Tuesday.",
+        "live in /lɪv ɪn/ — жити в — I live in Ukraine.",
+        "You too! /juː tuː/ — Вам теж! / Взаємно!"
       ]
     }
   ]
