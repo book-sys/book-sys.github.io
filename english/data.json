@@ -556,6 +556,41 @@
         "live in /lɪv ɪn/ — жити в — I live in Ukraine.",
         "You too! /juː tuː/ — Вам теж! / Взаємно!"
       ]
+    },
+    {
+      "id": "hw-2026-12-07",
+      "date": "2026-12-07",
+      "title": "Always / usually / often / sometimes / never",
+      "tasks": [
+        {
+          "q": "Напиши 5 речень про себе — по одному з кожним словом: always, usually, often, sometimes, never.",
+          "hint": "Слово стоїть перед дієсловом (I always drink…) або після am / is / are (I'm never late)."
+        },
+        {
+          "q": "Постав слово на місце: 1) I am late. (never) 2) She checks in online. (usually) 3) The flight is late. (sometimes) 4) We drink coffee at the airport. (always)"
+        },
+        {
+          "q": "Знайди й виправ помилки: 1) I don't never fly alone. 2) I often tiered after the flight. 3) My husband drinks always tea. 4) I fly in German."
+        },
+        {
+          "q": "Переклади: 1) Як часто ти ходиш у спортзал? 2) Я хотіла б місце біля проходу. 3) Ось мій посадковий талон. 4) Ви працюєте в аеропорту?",
+          "hint": "How often…? · an aisle seat · boarding pass · work at"
+        },
+        {
+          "q": "Щоденник: 3 речення про свої вихідні або поїздки, у кожному слово частоти."
+        }
+      ],
+      "words": [
+        "check in — зареєструватися (на рейс, у готелі)",
+        "boarding pass — посадковий талон",
+        "gate — вихід на посадку",
+        "window seat — місце біля вікна",
+        "aisle seat — місце біля проходу",
+        "carry-on bag — ручна поклажа",
+        "flight — рейс, політ",
+        "How often…? — Як часто…?",
+        "Have a nice flight! — Гарного польоту!"
+      ]
     }
   ]
 }
