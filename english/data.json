@@ -591,6 +591,42 @@
         "How often…? — Як часто…?",
         "Have a nice flight! — Гарного польоту!"
       ]
+    },
+    {
+      "id": "hw-2026-12-09",
+      "date": "2026-12-09",
+      "title": "Have / has / have got",
+      "tasks": [
+        {
+          "q": "Напиши 5 речень про те, що ти береш у поїздку: що в тебе є і чого немає.",
+          "hint": "I have… / I've got… / I don't have… / I haven't got… / My husband has…"
+        },
+        {
+          "q": "Встав have, has, do або does: 1) ___ you got a pen? 2) ___ she have a visa? 3) My husband ___ got two bags. 4) We don't ___ a car.",
+          "hint": "Є got → без do. Немає got → do / does."
+        },
+        {
+          "q": "Зроби питання й коротку відповідь «Ні»: 1) She has a ticket. (Does…?) 2) You have got liquids. (Have…?) 3) They have a return ticket. (Do…?)",
+          "hint": "Коротка відповідь повторює перше слово питання."
+        },
+        {
+          "q": "Переклади: 1) У мене дві сумки й одна валіза. 2) У мого чоловіка немає квитка. 3) Я тут на тиждень. Я у відпустці. 4) Ось мій посадковий талон."
+        },
+        {
+          "q": "Щоденник: 3 речення про те, що завжди або зазвичай лежить у твоїй сумці.",
+          "hint": "I always have… in my bag."
+        }
+      ],
+      "words": [
+        "ticket — квиток (bill — рахунок)",
+        "return ticket — зворотний квиток",
+        "passport control — паспортний контроль",
+        "What's the purpose of your visit? — Яка мета візиту?",
+        "I'm on holiday. — Я у відпустці.",
+        "How long are you staying? — Скільки ви пробудете?",
+        "liquids — рідини",
+        "Enjoy your stay! — Гарного перебування!"
+      ]
     }
   ]
 }
