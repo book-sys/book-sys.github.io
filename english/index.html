@@ -707,7 +707,7 @@ const WI=[0,1,3,7,14,30,60],NEW_PER_DAY=10;let wSess=null,wIdx=0,wFlip=false,wDo
 const addDays=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return iso(d)};
 function wordList(){const seen={},out=[],t=today();
   (S.myCards||[]).forEach(c=>{const en=String(c.en||'').trim(),id=en.toLowerCase();if(!en||seen[id])return;seen[id]=1;out.push({id,en,ipa:'',ru:String(c.uk||'').trim(),ex:String(c.ex||'').trim(),exAu:c.au||'',mine:1})});
-(D.homework||[]).filter(h=>{const o=hwOpen(h);return !o||t>=o}).forEach(h=>(h.words||[]).forEach(s=>{const p=String(s).split(/\s+[—–-]\s+/);if(p.length<2)return;
+(D.homework||[]).filter(h=>{const o=hwOpen(h);return !o||t>=o}).forEach(h=>(h.words||[]).forEach(s=>{const p=String(s).split(/\s+[—–-]\s+(?![^(]*\))/);if(p.length<2)return;
   let en=p[0].trim(),ipa='';const m=en.match(/^(.*?)\s*[\/\[]([^\/\]]+)[\/\]]\s*$/);if(m){en=m[1].trim();ipa=m[2].trim()}
   const id=en.toLowerCase();if(!en||seen[id])return;seen[id]=1;out.push({id,en,ipa,ru:p[1].trim(),ex:p.slice(2).join(' — ').trim()})}));
   (D.cards||[]).forEach(c=>{const en=String(c.en||'').trim(),id=en.toLowerCase();if(!en||seen[id])return;seen[id]=1;out.push({id,en,ipa:'',ru:String(c.uk||'').trim(),ex:String(c.ex||'').trim()})});return out}
@@ -819,7 +819,7 @@ renderAll();
 refreshHas().then(loadCur);
 loadVoices();setTimeout(loadVoices,800);
 $('wVoice').onchange=function(){try{if(this.value)localStorage.setItem(KEY+'-voice',this.value);else localStorage.removeItem(KEY+'-voice')}catch(e){}sayEn('Hello! This is the text of the week.')};
-const APP_VER='2026-12-02b';
+const APP_VER='2026-12-09a';
 document.addEventListener('focusin',e=>{if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))document.body.classList.add('typing')});
 document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!/^(TEXTAREA|INPUT)$/.test(a.tagName)){document.body.classList.remove('typing');const y=window.scrollY;window.scrollTo(0,y+1);window.scrollTo(0,y)}},120));
 function checkUpdate(){try{fetch('index.html?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APP_VER='([^']+)'/);

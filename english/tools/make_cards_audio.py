@@ -22,7 +22,7 @@ def texts(data):
     out = []
     for h in data.get('homework') or []:
         for s in h.get('words') or []:
-            p = re.split(r'\s+[—–-]\s+', str(s))
+            p = re.split(r'\s+[—–-]\s+(?![^(]*\))', str(s))  # a dash inside (…) is not a separator
             if len(p) < 2:
                 continue
             en = re.sub(r'\s*[/\[][^/\]]+[/\]]\s*$', '', p[0].strip()).strip()
