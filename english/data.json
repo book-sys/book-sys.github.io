@@ -627,6 +627,43 @@
         "liquids — рідини",
         "Enjoy your stay! — Гарного перебування!"
       ]
+    },
+    {
+      "id": "hw-2026-12-11",
+      "date": "2026-12-11",
+      "title": "This / that / these / those + a / an / the",
+      "tasks": [
+        {
+          "q": "Встав this, that, these або those: 1) ___ is my phone. (у руці) 2) ___ are our suitcases. (далеко, на стрічці) 3) Is ___ your bag? (далеко) 4) ___ shoes are new. (на мені)",
+          "hint": "Одна річ: this (тут) / that (там). Кілька: these (тут) / those (там)."
+        },
+        {
+          "q": "Зроби множину: a bag, a bus, a city, a man, a child, a person.",
+          "hint": "+s · +es після s/sh/ch/x · y → ies · men, children, people"
+        },
+        {
+          "q": "Встав a, an або the: 1) I have ___ umbrella. 2) There is ___ bank near ___ hotel. 3) Excuse me, where is ___ exit? 4) She has ___ new phone. ___ phone is white.",
+          "hint": "an перед голосним звуком; the — конкретна або вже відома річ"
+        },
+        {
+          "q": "Переклади: 1) Моєї валізи тут немає. 2) Це велика чорна валіза. На ній червона бирка. 3) Ці сумки мої. 4) Я тут на тиждень. Я зупинилася в готелі.",
+          "hint": "a + розмір + колір + річ · it's got · for a week · staying at"
+        },
+        {
+          "q": "Щоденник: опиши 3 речі у своїй сумці або кімнаті з this / these і кольором.",
+          "hint": "This is a black phone. These are my red gloves."
+        }
+      ],
+      "words": [
+        "suitcase — валіза (suit + case)",
+        "lost luggage — загублений багаж",
+        "baggage claim — видача багажу",
+        "What does it look like? — Як воно виглядає?",
+        "tag — бирка",
+        "baggage tag — багажна квитанція",
+        "form — бланк, анкета",
+        "That's mine! — Це моє!"
+      ]
     }
   ]
 }
