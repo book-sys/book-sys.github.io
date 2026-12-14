@@ -35,7 +35,9 @@ def find_ffmpeg():
 
 def sentences(wt):
     if wt.get('lines'):
-        return [l['en'].strip() for l in wt['lines'] if l.get('en', '').strip()]
+        # "Anna: ..." -> the speaker's name is shown in the app, not read aloud
+        spk = re.compile(r"^[A-Z][A-Za-z.'-]*(?: [A-Z][A-Za-z.'-]*)?:\s+")
+        return [spk.sub('', l['en'].strip()) for l in wt['lines'] if l.get('en', '').strip()]
     return [s.strip() for s in re.findall(r'[^.!?]+[.!?]*', wt.get('text', '')) if s.strip()]
 
 

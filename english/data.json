@@ -1,27 +1,442 @@
 {
   "week_text": {
-    "week": 3,
-    "from": "2026-12-06",
-    "theme": "Airport: check-in and luggage",
-    "title": "At the airport",
-    "text": "Good morning! Can I see your ticket, please? Here you are. And here is my passport. Thank you. Do you have any luggage? Yes, I have one bag. Is there a window seat? Yes, there is. Your seat is twelve A. The flight leaves at ten. Your gate is five. Thank you! Is there a café near the gate? Yes, there is. Have a good flight!",
+    "week": 4,
+    "from": "2026-12-13",
+    "theme": "Кафе й ресторан",
+    "title": "At a café",
+    "text": "Anna and her husband are in a café. Anna: A table for two, please. Their table is by the window. The waiter brings the menu. Anna would like a glass of still water and a cheese croissant. Her husband would like a cappuccino and an apple cake. Waiter: Is this cappuccino yours? Anna: No, it's my husband's. The water is mine. After lunch, they ask for the bill. Anna: Can we have the bill, please? Can I pay by card?",
     "lines": [
       {
-        "en": "Good morning! Can I see your ticket, please?",
+        "en": "Anna and her husband are in a café.",
         "pairs": [
           [
-            "Good",
-            "добрий",
-            "adj"
-          ],
-          [
-            "morning!",
-            "ранок!",
+            "Anna",
+            "Анна",
             "n"
           ],
           [
+            "and",
+            "і",
+            "conj"
+          ],
+          [
+            "her",
+            "її",
+            "det"
+          ],
+          [
+            "husband",
+            "чоловік",
+            "n"
+          ],
+          [
+            "are",
+            "є (знаходяться)",
+            "v"
+          ],
+          [
+            "in",
+            "в",
+            "prep"
+          ],
+          [
+            "a",
+            "(якесь)",
+            "art"
+          ],
+          [
+            "café.",
+            "кафе",
+            "n"
+          ]
+        ],
+        "uk": "Анна та її чоловік у кафе."
+      },
+      {
+        "en": "Anna: A table for two, please.",
+        "pairs": [
+          [
+            "Anna:",
+            "Анна:"
+          ],
+          [
+            "A",
+            "(один)",
+            "art"
+          ],
+          [
+            "table",
+            "столик",
+            "n"
+          ],
+          [
+            "for",
+            "для / на",
+            "prep"
+          ],
+          [
+            "two,",
+            "двох",
+            "num"
+          ],
+          [
+            "please.",
+            "будь ласка",
+            "adv"
+          ]
+        ],
+        "uk": "Анна: Столик на двох, будь ласка."
+      },
+      {
+        "en": "Their table is by the window.",
+        "pairs": [
+          [
+            "Their",
+            "їхній",
+            "det"
+          ],
+          [
+            "table",
+            "столик",
+            "n"
+          ],
+          [
+            "is",
+            "є",
+            "v"
+          ],
+          [
+            "by",
+            "біля",
+            "prep"
+          ],
+          [
+            "the",
+            "(це)",
+            "art"
+          ],
+          [
+            "window.",
+            "вікно",
+            "n"
+          ]
+        ],
+        "uk": "Їхній столик біля вікна."
+      },
+      {
+        "en": "The waiter brings the menu.",
+        "pairs": [
+          [
+            "The",
+            "(цей)",
+            "art"
+          ],
+          [
+            "waiter",
+            "офіціант",
+            "n"
+          ],
+          [
+            "brings",
+            "приносить",
+            "v"
+          ],
+          [
+            "the",
+            "(це)",
+            "art"
+          ],
+          [
+            "menu.",
+            "меню",
+            "n"
+          ]
+        ],
+        "uk": "Офіціант приносить меню."
+      },
+      {
+        "en": "Anna would like a glass of still water and a cheese croissant.",
+        "pairs": [
+          [
+            "Anna",
+            "Анна",
+            "n"
+          ],
+          [
+            "would",
+            "б",
+            "mod"
+          ],
+          [
+            "like",
+            "хотіти",
+            "v"
+          ],
+          [
+            "a",
+            "(одну)",
+            "art"
+          ],
+          [
+            "glass",
+            "склянку",
+            "n"
+          ],
+          [
+            "of",
+            "(чого)",
+            "prep"
+          ],
+          [
+            "still",
+            "негазованої",
+            "adj"
+          ],
+          [
+            "water",
+            "води",
+            "n"
+          ],
+          [
+            "and",
+            "і",
+            "conj"
+          ],
+          [
+            "a",
+            "(один)",
+            "art"
+          ],
+          [
+            "cheese",
+            "сирний",
+            "n"
+          ],
+          [
+            "croissant.",
+            "круасан",
+            "n"
+          ]
+        ],
+        "uk": "Анна хотіла б склянку води без газу і круасан із сиром."
+      },
+      {
+        "en": "Her husband would like a cappuccino and an apple cake.",
+        "pairs": [
+          [
+            "Her",
+            "її",
+            "det"
+          ],
+          [
+            "husband",
+            "чоловік",
+            "n"
+          ],
+          [
+            "would",
+            "б",
+            "mod"
+          ],
+          [
+            "like",
+            "хотіти",
+            "v"
+          ],
+          [
+            "a",
+            "(одне)",
+            "art"
+          ],
+          [
+            "cappuccino",
+            "капучино",
+            "n"
+          ],
+          [
+            "and",
+            "і",
+            "conj"
+          ],
+          [
+            "an",
+            "(один)",
+            "art"
+          ],
+          [
+            "apple",
+            "яблучний",
+            "n"
+          ],
+          [
+            "cake.",
+            "пиріг",
+            "n"
+          ]
+        ],
+        "uk": "Її чоловік хотів би капучино і яблучний пиріг."
+      },
+      {
+        "en": "Waiter: Is this cappuccino yours?",
+        "pairs": [
+          [
+            "Waiter:",
+            "Офіціант:"
+          ],
+          [
+            "Is",
+            "є",
+            "v"
+          ],
+          [
+            "this",
+            "це",
+            "det"
+          ],
+          [
+            "cappuccino",
+            "капучино",
+            "n"
+          ],
+          [
+            "yours?",
+            "ваше",
+            "pr"
+          ]
+        ],
+        "uk": "Офіціант: Це капучино ваше?"
+      },
+      {
+        "en": "Anna: No, it's my husband's. The water is mine.",
+        "pairs": [
+          [
+            "Anna:",
+            "Анна:"
+          ],
+          [
+            "No,",
+            "ні",
+            "int"
+          ],
+          [
+            "it's",
+            "воно є",
+            "pr"
+          ],
+          [
+            "my",
+            "мого",
+            "det"
+          ],
+          [
+            "husband's.",
+            "чоловіка",
+            "n"
+          ],
+          [
+            "The",
+            "(ця)",
+            "art"
+          ],
+          [
+            "water",
+            "вода",
+            "n"
+          ],
+          [
+            "is",
+            "є",
+            "v"
+          ],
+          [
+            "mine.",
+            "моя",
+            "pr"
+          ]
+        ],
+        "uk": "Анна: Ні, воно мого чоловіка. Вода моя."
+      },
+      {
+        "en": "After lunch, they ask for the bill.",
+        "pairs": [
+          [
+            "After",
+            "після",
+            "prep"
+          ],
+          [
+            "lunch,",
+            "обід",
+            "n"
+          ],
+          [
+            "they",
+            "вони",
+            "pr"
+          ],
+          [
+            "ask",
+            "просять",
+            "v"
+          ],
+          [
+            "for",
+            "(про)",
+            "prep"
+          ],
+          [
+            "the",
+            "(цей)",
+            "art"
+          ],
+          [
+            "bill.",
+            "рахунок",
+            "n"
+          ]
+        ],
+        "uk": "Після обіду вони просять рахунок."
+      },
+      {
+        "en": "Anna: Can we have the bill, please? Can I pay by card?",
+        "pairs": [
+          [
+            "Anna:",
+            "Анна:"
+          ],
+          [
             "Can",
-            "можу",
+            "можна",
+            "mod"
+          ],
+          [
+            "we",
+            "ми",
+            "pr"
+          ],
+          [
+            "have",
+            "мати / отримати",
+            "v"
+          ],
+          [
+            "the",
+            "(цей)",
+            "art"
+          ],
+          [
+            "bill,",
+            "рахунок",
+            "n"
+          ],
+          [
+            "please?",
+            "будь ласка",
+            "adv"
+          ],
+          [
+            "Can",
+            "можна",
             "mod"
           ],
           [
@@ -30,369 +445,26 @@
             "pr"
           ],
           [
-            "see",
-            "бачити",
+            "pay",
+            "платити",
             "v"
           ],
           [
-            "your",
-            "ваш",
-            "pr"
-          ],
-          [
-            "ticket,",
-            "квиток,",
-            "n"
-          ],
-          [
-            "please?",
-            "будь ласка?",
-            "int"
-          ]
-        ],
-        "uk": "Доброго ранку! Можна ваш квиток, будь ласка?"
-      },
-      {
-        "en": "Here you are. And here is my passport.",
-        "pairs": [
-          [
-            "Here",
-            "ось",
-            "adv"
-          ],
-          [
-            "you",
-            "ви",
-            "pr"
-          ],
-          [
-            "are.",
-            "є.",
-            "v"
-          ],
-          [
-            "And",
-            "і",
-            "conj"
-          ],
-          [
-            "here",
-            "ось",
-            "adv"
-          ],
-          [
-            "is",
-            "є",
-            "v"
-          ],
-          [
-            "my",
-            "мій",
-            "pr"
-          ],
-          [
-            "passport.",
-            "паспорт.",
-            "n"
-          ]
-        ],
-        "uk": "Ось, будь ласка. А ось мій паспорт."
-      },
-      {
-        "en": "Thank you. Do you have any luggage?",
-        "pairs": [
-          [
-            "Thank",
-            "дякую",
-            "v"
-          ],
-          [
-            "you.",
-            "вам.",
-            "pr"
-          ],
-          [
-            "Do",
-            "(питання)",
-            "v"
-          ],
-          [
-            "you",
-            "ви",
-            "pr"
-          ],
-          [
-            "have",
-            "маєте",
-            "v"
-          ],
-          [
-            "any",
-            "якийсь",
-            "det"
-          ],
-          [
-            "luggage?",
-            "багаж?",
-            "n"
-          ]
-        ],
-        "uk": "Дякую. У вас є багаж?"
-      },
-      {
-        "en": "Yes, I have one bag.",
-        "pairs": [
-          [
-            "Yes,",
-            "так,",
-            "int"
-          ],
-          [
-            "I",
-            "я",
-            "pr"
-          ],
-          [
-            "have",
-            "маю",
-            "v"
-          ],
-          [
-            "one",
-            "одну",
-            "num"
-          ],
-          [
-            "bag.",
-            "сумку.",
-            "n"
-          ]
-        ],
-        "uk": "Так, у мене одна сумка."
-      },
-      {
-        "en": "Is there a window seat?",
-        "pairs": [
-          [
-            "Is",
-            "є",
-            "v"
-          ],
-          [
-            "there",
-            "(там)",
-            "adv"
-          ],
-          [
-            "a",
-            "(одне)",
-            "art"
-          ],
-          [
-            "window",
-            "віконне",
-            "n"
-          ],
-          [
-            "seat?",
-            "місце?",
-            "n"
-          ]
-        ],
-        "uk": "Є місце біля вікна?"
-      },
-      {
-        "en": "Yes, there is. Your seat is twelve A.",
-        "pairs": [
-          [
-            "Yes,",
-            "так,",
-            "int"
-          ],
-          [
-            "there",
-            "(там)",
-            "adv"
-          ],
-          [
-            "is.",
-            "є.",
-            "v"
-          ],
-          [
-            "Your",
-            "ваше",
-            "pr"
-          ],
-          [
-            "seat",
-            "місце",
-            "n"
-          ],
-          [
-            "is",
-            "є",
-            "v"
-          ],
-          [
-            "twelve",
-            "дванадцять",
-            "num"
-          ],
-          [
-            "A.",
-            "А.",
-            "n"
-          ]
-        ],
-        "uk": "Так, є. Ваше місце 12A."
-      },
-      {
-        "en": "The flight leaves at ten. Your gate is five.",
-        "pairs": [
-          [
-            "The",
-            "(цей)",
-            "art"
-          ],
-          [
-            "flight",
-            "рейс",
-            "n"
-          ],
-          [
-            "leaves",
-            "вилітає",
-            "v"
-          ],
-          [
-            "at",
-            "о",
+            "by",
+            "(через)",
             "prep"
           ],
           [
-            "ten.",
-            "десятій.",
-            "num"
-          ],
-          [
-            "Your",
-            "ваш",
-            "pr"
-          ],
-          [
-            "gate",
-            "вихід",
-            "n"
-          ],
-          [
-            "is",
-            "є",
-            "v"
-          ],
-          [
-            "five.",
-            "п'ять.",
-            "num"
-          ]
-        ],
-        "uk": "Рейс вилітає о десятій. Ваш вихід — номер п'ять."
-      },
-      {
-        "en": "Thank you! Is there a café near the gate?",
-        "pairs": [
-          [
-            "Thank",
-            "дякую",
-            "v"
-          ],
-          [
-            "you!",
-            "вам!",
-            "pr"
-          ],
-          [
-            "Is",
-            "є",
-            "v"
-          ],
-          [
-            "there",
-            "(там)",
-            "adv"
-          ],
-          [
-            "a",
-            "(одне)",
-            "art"
-          ],
-          [
-            "café",
-            "кафе",
-            "n"
-          ],
-          [
-            "near",
-            "біля",
-            "prep"
-          ],
-          [
-            "the",
-            "(цього)",
-            "art"
-          ],
-          [
-            "gate?",
-            "виходу?",
+            "card?",
+            "картка",
             "n"
           ]
         ],
-        "uk": "Дякую! Біля виходу є кафе?"
-      },
-      {
-        "en": "Yes, there is. Have a good flight!",
-        "pairs": [
-          [
-            "Yes,",
-            "так,",
-            "int"
-          ],
-          [
-            "there",
-            "(там)",
-            "adv"
-          ],
-          [
-            "is.",
-            "є.",
-            "v"
-          ],
-          [
-            "Have",
-            "майте",
-            "v"
-          ],
-          [
-            "a",
-            "(один)",
-            "art"
-          ],
-          [
-            "good",
-            "гарний",
-            "adj"
-          ],
-          [
-            "flight!",
-            "політ!",
-            "n"
-          ]
-        ],
-        "uk": "Так, є. Гарного польоту!"
+        "uk": "Анна: Можна рахунок, будь ласка? Можна оплатити карткою?"
       }
     ],
-    "audio": "audio/week-03.mp3",
-    "timing": "audio/week-03.json"
+    "audio": "audio/week-04.mp3",
+    "timing": "audio/week-04.json"
   },
   "homework": [
     {
@@ -663,6 +735,43 @@
         "baggage tag — багажна квитанція",
         "form — бланк, анкета",
         "That's mine! — Це моє!"
+      ]
+    },
+    {
+      "id": "hw-2026-12-14",
+      "date": "2026-12-14",
+      "title": "My / your / 's / mine + кафе",
+      "tasks": [
+        {
+          "q": "Встав my, your, his, her, our або their: 1) Vlad and I are in a café. ___ table is by the window. 2) Vlad, is this ___ coffee? 3) My sister has a cat. ___ cat is black. 4) Vlad has a new phone. ___ phone is white.",
+          "hint": "хто говорить → my, до кого звертаються → your"
+        },
+        {
+          "q": "Заміни виділене на mine, yours, his, hers або ours: 1) This bag is my bag. 2) Is this water your water? 3) The tea is his tea. 4) The table by the window is our table.",
+          "hint": "без іменника в кінці: mine, yours, ours"
+        },
+        {
+          "q": "Переклади з 's: 1) Чия це кава? — Марини. 2) Це сумка мого чоловіка. 3) Я зупинилася в сестри.",
+          "hint": "Whose + іменник, без a; staying + at"
+        },
+        {
+          "q": "Ти в кафе. Переклади: 1) Столик на двох, будь ласка. 2) Мені склянку води без газу, а моєму чоловікові каву. 3) Можна рахунок, будь ласка? 4) Можна оплатити карткою?"
+        },
+        {
+          "q": "Щоденник: 3 речення про свої речі й речі чоловіка — з my, his і 's або mine. Наприклад: My phone is black. Vlad's phone is white."
+        }
+      ],
+      "words": [
+        "whose — чий / чия / чиє",
+        "mine / yours — мій / твій (без іменника)",
+        "at my sister's — у сестри (вдома)",
+        "A table for two, please. — Столик на двох, будь ласка.",
+        "by the window — біля вікна",
+        "a glass of water — склянка води",
+        "still / sparkling — без газу / з газом",
+        "Anything else? — Ще щось?",
+        "Enjoy your meal! — Смачного!",
+        "Can we have the bill, please? — Можна рахунок, будь ласка?"
       ]
     }
   ]
