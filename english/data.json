@@ -773,6 +773,43 @@
         "Enjoy your meal! — Смачного!",
         "Can we have the bill, please? — Можна рахунок, будь ласка?"
       ]
+    },
+    {
+      "id": "hw-2026-12-16",
+      "date": "2026-12-16",
+      "title": "Me / him / them + Would you like…? + ресторан",
+      "tasks": [
+        {
+          "q": "Заміни виділене на me, him, her, us або them: 1) Can you call Vlad? 2) I see my sister on Sunday. 3) The waiter helps Vlad and me. 4) I like these croissants.",
+          "hint": "these croissants = багато → them"
+        },
+        {
+          "q": "Обери правильне слово: 1) (He / Him) is my husband. I love (he / him). 2) Can you help (I / me)? 3) (They / Them) are my friends. I call (they / them) every week. 4) A tea for (she / her), please.",
+          "hint": "на початку → he / she / they, після дієслова чи for → him / her / them"
+        },
+        {
+          "q": "Do you like…? чи Would you like…? Напиши питання й коротку відповідь: 1) пропонуєш другові каву зараз (так) 2) питаєш, чи любить він рибу взагалі (ні) 3) офіціант пропонує десерт (ні, дякую)"
+        },
+        {
+          "q": "Ти в ресторані. Переклади: 1) У вас є бронювання? — Ні. Столик на двох, будь ласка. 2) Мені пасту, а йому рибу з картоплею. 3) Мені склянку води без газу, а для нього каву. 4) Усе було чудово, дякую. Можна рахунок, будь ласка?",
+          "hint": "страва з меню → the; a glass of"
+        },
+        {
+          "q": "Щоденник: 3 речення про людей у твоєму житті з me, him, her або them. Наприклад: I call my mom every day. I love her."
+        }
+      ],
+      "words": [
+        "reservation — бронювання",
+        "Do you have a reservation? / No, we don't. — У вас є бронювання? / Ні.",
+        "Are you ready to order? — Ви готові замовити?",
+        "Can you give us a minute? — Дайте нам хвилинку?",
+        "Would you like…? — Хочете…? (пропозиція зараз)",
+        "Yes, please. / No, thank you. — Так, будь ласка. / Ні, дякую.",
+        "dessert — десерт",
+        "Everything was great! — Усе було чудово!",
+        "How would you like to pay? — Як бажаєте оплатити?",
+        "Have a lovely evening! / You too! — Гарного вечора! / І вам!"
+      ]
     }
   ]
 }
