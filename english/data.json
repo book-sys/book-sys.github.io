@@ -848,6 +848,39 @@
         "close / exit — закрити / вийти",
         "You're welcome! — Нема за що! / Будь ласка!"
       ]
+    },
+    {
+      "id": "hw-2026-12-28",
+      "date": "2026-12-28",
+      "title": "At / in / on + таксі",
+      "tasks": [
+        {
+          "q": "Встав at, in або on: 1) The train is ___ 8:15. 2) I don't work ___ Sunday. 3) We are ___ the hotel room. 4) I study English ___ the evening. 5) My bag is ___ the chair. 6) They are ___ the bus.",
+          "hint": "at — точний час і точка, on — день і поверхня, in — усередині й частина дня"
+        },
+        {
+          "q": "Знайди й виправ помилки: 1) I drink coffee on the morning. 2) The bank at the left. 3) We flight to German in May. 4) I'm in the bus stop.",
+          "hint": "В одному реченні може бути кілька помилок"
+        },
+        {
+          "q": "Ти в таксі. Переклади: 1) Можете відвезти нас до готелю, будь ласка? 2) Скільки це коштує? 3) Готель праворуч. Зупиніть тут, будь ласка. 4) Можна оплатити готівкою?"
+        },
+        {
+          "q": "Щоденник: 3 речення про свій день — одне з at, одне з in, одне з on.",
+          "hint": "Наприклад: I get up at eight. I drink tea in the morning. My phone is on the table."
+        }
+      ],
+      "words": [
+        "stop /stɒp/ — зупинка — The stop is near the bank.",
+        "address /əˈdres/ — адреса — Here's the address.",
+        "Can you take us to…? /kən ju teɪk ʌs tu/ — Можете відвезти нас до…? — Can you take us to the hotel, please?",
+        "How much is it? /haʊ mʌtʃ ɪz ɪt/ — Скільки це коштує? — How much is it to the airport?",
+        "Stop here, please /stɒp hɪə pliːz/ — Зупиніть тут, будь ласка — It's on the right. Stop here, please.",
+        "on the left / on the right /ɒn ðə left, ɒn ðə raɪt/ — ліворуч / праворуч — The hotel is on the right.",
+        "in cash /ɪn kæʃ/ — готівкою — Can I pay in cash?",
+        "Keep the change /kiːp ðə tʃeɪndʒ/ — Решти не треба — Here's 30 euros. Keep the change.",
+        "February /ˈfebruəri/ — лютий — We fly in February."
+      ]
     }
   ]
 }

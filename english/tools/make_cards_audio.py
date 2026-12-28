@@ -45,6 +45,12 @@ def texts(data):
     return res
 
 
+def spoken(t):
+    """A " / " would be read aloud as "slash": make it a pause."""
+    t = re.sub(r'(?<=[.!?…,;:])\s+/\s+', ' ', t)
+    return re.sub(r'\s+/\s+', ', ', t)
+
+
 async def tts(text, path):
     import edge_tts
     await edge_tts.Communicate(text, VOICE, rate=RATE).save(path)
@@ -58,10 +64,10 @@ def main():
     made = 0
     for t in texts(data):
         k = t.lower()
-        name = hashlib.sha1((VOICE + RATE + t).encode('utf-8')).hexdigest()[:12] + '.mp3'
+        name = hashlib.sha1((VOICE + RATE + spoken(t)).encode('utf-8')).hexdigest()[:12] + '.mp3'
         if idx.get(k) == 'audio/cards/' + name and os.path.exists(os.path.join(OUT, name)):
             continue
-        asyncio.run(tts(t, os.path.join(OUT, name)))
+        asyncio.run(tts(spoken(t), os.path.join(OUT, name)))
         idx[k] = 'audio/cards/' + name
         made += 1
     with open(idx_path, 'w', encoding='utf-8', newline='\n') as f:
